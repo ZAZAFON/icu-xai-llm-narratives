@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "explain|SYN0007|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Albumin (day 3), Age (day 3), Charlson comorbidity index (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Albumin (day 3), Age (day 3), Charlson comorbidity index (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by GCS total (day 3), Albumin (day 3), Age (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by GCS total (day 3), Albumin (day 3), Age (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Mean arterial pressure (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Mean arterial pressure (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), Respiratory rate (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), Respiratory rate (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0007|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Platelet count (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Platelet count (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 2), Norepinephrine dose (day 3), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 2), Norepinephrine dose (day 3), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), PaO2/FiO2 ratio (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), PaO2/FiO2 ratio (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0011|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), GCS total (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), GCS total (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), Respiratory rate (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), Respiratory rate (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0030|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 1), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 1), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0034|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0037|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), GCS total (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), GCS total (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), PaO2/FiO2 ratio (day 3), White cell count (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0066|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), PaO2/FiO2 ratio (day 3), White cell count (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0075|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 2), Norepinephrine dose (day 3), Heart rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 2), Norepinephrine dose (day 3), Heart rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by SpO2 (day 2), PaO2/FiO2 ratio (day 2), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by SpO2 (day 2), PaO2/FiO2 ratio (day 2), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), Urine output (day 3), BUN (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0087|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), Urine output (day 3), BUN (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), GCS total (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), GCS total (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PEEP (day 2), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PEEP (day 2), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Urine output (day 2), Creatinine (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0103|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Urine output (day 2), Creatinine (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Mean arterial pressure (day 3), Heart rate (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Mean arterial pressure (day 3), Heart rate (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by SpO2 (day 3), PEEP (day 3), PEEP (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by SpO2 (day 3), PEEP (day 3), PEEP (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), Respiratory rate (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0108|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), Respiratory rate (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Albumin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Albumin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 2), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 2), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), SpO2 (day 2), PaO2/FiO2 ratio (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), SpO2 (day 2), PaO2/FiO2 ratio (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), Mean arterial pressure (day 3), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0114|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), Mean arterial pressure (day 3), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), Norepinephrine dose (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), Norepinephrine dose (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0118|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), BUN (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), BUN (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by BUN (day 3), Urine output (day 3), BUN (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0131|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by BUN (day 3), Urine output (day 3), BUN (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), GCS total (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), GCS total (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Mean arterial pressure (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Mean arterial pressure (day 3), Norepinephrine dose (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), Urine output (day 3), Urine output (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0138|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), Urine output (day 3), Urine output (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 1), White cell count (day 3), Charlson comorbidity index (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 1), White cell count (day 3), Charlson comorbidity index (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), White cell count (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), White cell count (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), BUN (day 3), PEEP (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), BUN (day 3), PEEP (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0142|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), SpO2 (day 3), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), SpO2 (day 3), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Potassium (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0146|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Potassium (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Bilirubin (day 3), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Mean arterial pressure (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Mean arterial pressure (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), SpO2 (day 3), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), SpO2 (day 3), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Urine output (day 2), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0149|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Urine output (day 2), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 1), Age (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Mean arterial pressure (day 3), Norepinephrine dose (day 3), Heart rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Mean arterial pressure (day 3), Norepinephrine dose (day 3), Heart rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), SpO2 (day 2), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), SpO2 (day 2), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0157|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Charlson comorbidity index (day 3), Age (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Charlson comorbidity index (day 3), Age (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Albumin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Albumin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Heart rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Heart rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), PEEP (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), PEEP (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0158|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Charlson comorbidity index (day 3), Bilirubin (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Charlson comorbidity index (day 3), Bilirubin (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), White cell count (day 3), Albumin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), White cell count (day 3), Albumin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by SpO2 (day 3), PEEP (day 3), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by SpO2 (day 3), PEEP (day 3), PaO2/FiO2 ratio (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by BUN (day 3), Creatinine (day 3), Urine output (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0167|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by BUN (day 3), Creatinine (day 3), Urine output (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Charlson comorbidity index (day 2), Platelet count (day 3), Charlson comorbidity index (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Charlson comorbidity index (day 2), Platelet count (day 3), Charlson comorbidity index (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Platelet count (day 3), Age (day 3), GCS total (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Platelet count (day 3), Age (day 3), GCS total (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), PaO2/FiO2 ratio (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), PaO2/FiO2 ratio (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0170|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0177|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Creatinine (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0185|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Creatinine (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Platelet count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), Respiratory rate (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Creatinine (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0188|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), Creatinine (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Age (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Age (day 3), Age (day 2), Bilirubin (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PaO2/FiO2 ratio (day 3), PEEP (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0189|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Urine output (day 3), BUN (day 3), Creatinine (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0195|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), BUN (day 3), Urine output (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), White cell count (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), GCS total (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Age (day 3), GCS total (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Mean arterial pressure (day 3), Norepinephrine dose (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Mean arterial pressure (day 3), Norepinephrine dose (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), SpO2 (day 3), PaO2/FiO2 ratio (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), SpO2 (day 3), PaO2/FiO2 ratio (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 1), SpO2 (day 3), Potassium (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0196|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 1), SpO2 (day 3), Potassium (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), Bilirubin (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Bilirubin (day 2), Bilirubin (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), GCS total (day 3), Bilirubin (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Mean arterial pressure (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 3), PaO2/FiO2 ratio (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), PEEP (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0216|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), PEEP (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), White cell count (day 3), Bilirubin (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), White cell count (day 3), Bilirubin (day 1). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Albumin (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 3), Albumin (day 3), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Lactate (day 3), Norepinephrine dose (day 3), Lactate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 2), PaO2/FiO2 ratio (day 3), Respiratory rate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by PEEP (day 2), PaO2/FiO2 ratio (day 3), Respiratory rate (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), Potassium (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0218|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Creatinine (day 3), Potassium (day 3), BUN (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|DNR",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 2), Bilirubin (day 1), White cell count (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|DNR",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Bilirubin (day 2), Bilirubin (day 1), White cell count (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|dod_30day",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by GCS total (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|dod_30day",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by GCS total (day 3), Bilirubin (day 2), White cell count (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|Vasopressor",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|Vasopressor",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Norepinephrine dose (day 3), Lactate (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|InvasiveVent",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Respiratory rate (day 3), PEEP (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|InvasiveVent",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Respiratory rate (day 3), PEEP (day 3), SpO2 (day 3). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|dialysis",
+  "view": "doctor",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), Urine output (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ },
+ {
+  "id": "explain|SYN0227|dialysis",
+  "view": "family",
+  "mock": true,
+  "error": null,
+  "text": "[MOCK, not an LLM output] The model suggests a risk that may be influenced by Potassium (day 3), Urine output (day 3), Norepinephrine dose (day 2). These factors could be relevant, but the result should be interpreted with the care team."
+ }
+]

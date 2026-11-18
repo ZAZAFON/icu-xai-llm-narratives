@@ -1,0 +1,105 @@
+{
+ "data": {
+  "patients": 600,
+  "features_daily": 20,
+  "windows_per_task": 3335
+ },
+ "models": {
+  "DNR": {
+   "positive_rate": 0.403,
+   "val_auroc": 0.984,
+   "test_auroc": 0.986
+  },
+  "dod_30day": {
+   "positive_rate": 0.333,
+   "val_auroc": 0.95,
+   "test_auroc": 0.971
+  },
+  "Vasopressor": {
+   "positive_rate": 0.366,
+   "val_auroc": 0.972,
+   "test_auroc": 0.954
+  },
+  "InvasiveVent": {
+   "positive_rate": 0.401,
+   "val_auroc": 0.968,
+   "test_auroc": 0.952
+  },
+  "dialysis": {
+   "positive_rate": 0.33,
+   "val_auroc": 0.945,
+   "test_auroc": 0.959
+  }
+ },
+ "xai": {
+  "lime_runs": 150,
+  "lime_cut_concentrated": 0.8441,
+  "lime_cut_dispersed": 0.9334,
+  "flag4_cut": {
+   "DNR": 0.9917,
+   "dod_30day": 0.9821,
+   "Vasopressor": 0.9652,
+   "InvasiveVent": 0.9652,
+   "dialysis": 0.9903
+  },
+  "global_top5": {
+   "DNR": [
+    "Age (day 3)",
+    "Age (day 1)",
+    "Age (day 2)",
+    "Bilirubin (day 3)",
+    "Bilirubin (day 2)"
+   ],
+   "dod_30day": [
+    "Age (day 3)",
+    "Bilirubin (day 3)",
+    "Age (day 2)",
+    "Age (day 1)",
+    "GCS total (day 3)"
+   ],
+   "Vasopressor": [
+    "Norepinephrine dose (day 3)",
+    "Lactate (day 3)",
+    "Mean arterial pressure (day 3)",
+    "Norepinephrine dose (day 2)",
+    "Lactate (day 2)"
+   ],
+   "InvasiveVent": [
+    "PEEP (day 3)",
+    "PaO2/FiO2 ratio (day 3)",
+    "SpO2 (day 3)",
+    "Respiratory rate (day 3)",
+    "PEEP (day 2)"
+   ],
+   "dialysis": [
+    "Creatinine (day 3)",
+    "BUN (day 3)",
+    "Urine output (day 3)",
+    "Creatinine (day 2)",
+    "BUN (day 2)"
+   ]
+  }
+ },
+ "website": {
+  "steps": 330,
+  "errors": [],
+  "prompt_pairs": 150,
+  "flags_by_type": {
+   "acute-mortality-mismatch": 2,
+   "organ-dnr-mismatch": 2
+  },
+  "lime_concentration_in_prompts": {
+   "dispersed": 72,
+   "middle": 60,
+   "concentrated": 18
+  },
+  "family_prompts_without_probability": 150
+ },
+ "scoring": {
+  "mock_narratives": true,
+  "n": 300,
+  "share_with_absolute_term": 0.0,
+  "share_with_hedge": 1.0,
+  "smog_mean": 11.1
+ }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "patient": "SIM001",
+  "view": "doctor",
+  "text": "The model estimates an 85% risk of 30-day mortality, warranting high-priority clinical review. Prior dialysis is the dominant risk-increasing contributor; age and day-1 creatinine also increase predicted risk. Together, these three features account for 86% of the total absolute LIME weight among the top 10 features, indicating that the prediction is driven predominantly by dialysis history and renal and age-related factors. Day-1 BNP adds a smaller upward contribution. Day-3 lactate, BUN, urine output, SpO2, platelet count, and fluid balance reduce predicted risk but do not offset the dominant contributors. These directions reflect model contributions, not evidence that individual measurements are abnormal or physiologically protective. Clinical review should integrate current renal function, dialysis requirements, hemodynamic and respiratory status, and trajectory. LIME describes a local approximation of model behavior; it does not establish causation or independently validate the estimated probability.",
+  "finish_reason": "stop",
+  "model_returned": "gpt-6.1-sol",
+  "error": null
+ },
+ {
+  "patient": "SIM001",
+  "view": "family",
+  "text": "The model predicts a high risk that your family member could die within the next 30 days. This is a serious warning that deserves prompt attention from the care team, but it is not a prediction of what will happen with certainty. The strongest factor raising the model’s estimate is prior dialysis, a treatment that helps filter the blood. Age and the first day’s creatinine result, a blood test related to kidney function, also raised the estimated risk. These three factors account for most of the model’s explanation. Several other results from day three lowered the estimate, but their influence was much smaller. This explanation shows how the model reached its prediction; it does not establish what is causing the risk. The treating team can assess how this warning fits the person’s current condition and discuss treatment options and what to expect.",
+  "finish_reason": "stop",
+  "model_returned": "gpt-6.1-sol",
+  "error": null
+ },
+ {
+  "patient": "SIM002",
+  "view": "doctor",
+  "text": "The model estimates a 90% probability of 30-day mortality, indicating high risk and warranting prompt clinical review. Its local explanation is distributed across many similarly weighted features; no single variable is decisive. Day-3 bilirubin, creatinine, norepinephrine dose, respiratory rate, platelet count, and mean arterial pressure increased predicted risk, while day-3 lactate, urine output, PaO2/FiO2 ratio, and age decreased it. These inputs span hepatic and renal function, hemodynamic support, respiratory status, and hematologic status. The directions describe model contributions, not whether measured values were elevated or reduced; actual values and trajectories are needed to characterize physiological derangement. Clinically, this prediction supports prioritizing reassessment of organ function, perfusion, oxygenation, and support requirements. LIME provides a local approximation of model behavior, not evidence of causality, and the estimate should be interpreted alongside bedside findings and the clinical course.",
+  "finish_reason": "stop",
+  "model_returned": "gpt-6.1-sol",
+  "error": null
+ },
+ {
+  "patient": "SIM002",
+  "view": "family",
+  "text": "The model predicts a high risk of death within the next 30 days, a serious finding that warrants prompt attention from the treating team. This prediction reflects many pieces of information with similar influence, rather than one decisive result. On day 3, blood tests related to the liver and kidneys, the dose of medicine supporting blood pressure, breathing rate, platelet count, and average blood pressure pushed the model’s risk estimate higher. Other information—including lactate, a blood test used to assess stress on the body, urine output, and a measure of oxygen transfer—pushed the estimate lower, but did not outweigh the overall pattern. These are influences on the model’s estimate, not proof of what will happen or what caused the risk. The treating team can explain how this estimate fits your loved one’s current condition and what care and monitoring are needed.",
+  "finish_reason": "stop",
+  "model_returned": "gpt-6.1-sol",
+  "error": null
+ },
+ {
+  "patient": "SIM003",
+  "view": "doctor",
+  "text": "The model estimates a 55% probability of 30-day mortality, classified as high risk, but this represents only a mild lean toward the positive classification. Its current uncertainty is relatively high and should not be over-interpreted; the following is only a preliminary inference based on currently limited feature data. In the local LIME explanation, day-1 mean arterial pressure (MAP) dominates and raises predicted risk. The Charlson comorbidity index also raises risk, while day-3 bilirubin lowers it, with substantially smaller contributions. These reflect model behavior rather than causal effects. Without actual measurements or trends, the explanation does not establish hypotension, the severity of comorbidity, or hepatic dysfunction. Clinical interpretation should prioritize review of hemodynamic status and trajectory, comorbidity burden, and bilirubin trends. A full evaluation by the clinical team is recommended to integrate these findings with the broader clinical picture.",
+  "finish_reason": "stop",
+  "model_returned": "gpt-6.1-sol",
+  "error": null
+ },
+ {
+  "patient": "SIM003",
+  "view": "family",
+  "text": "The model currently leans toward an increased risk of death within 30 days, but its estimated risk is moderate, and its current uncertainty is relatively high. This result should not be over-interpreted; the following is only a preliminary inference based on currently limited feature data.\n\nThree factors drive the available explanation. The first day’s average blood pressure has by far the largest influence, pushing the predicted risk upward. A score summarizing other existing medical conditions also pushes the prediction upward, while the third day’s bilirubin result—a blood test related to liver function—pushes it downward.\n\nThese factors explain how the model reached this estimate; they do not establish what will happen or what is causing the risk. A full evaluation by the clinical team, including the person’s current condition and changes over time, is needed to put this prediction into context.",
+  "finish_reason": "stop",
+  "model_returned": "gpt-6.1-sol",
+  "error": null
+ }
+]

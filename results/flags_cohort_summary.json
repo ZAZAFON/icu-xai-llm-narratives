@@ -1,0 +1,21 @@
+{
+ "n_patients": 1000,
+ "patients_any_flag": 254,
+ "patients_by_flag": {
+  "shap-lime-conflict": 133,
+  "acute-mortality-mismatch": 71,
+  "high-prob-low-certainty": 70,
+  "organ-dnr-mismatch": 9
+ },
+ "flags_by_type_task": {
+  "shap-lime-conflict|DNR": 72,
+  "acute-mortality-mismatch": 71,
+  "high-prob-low-certainty|InvasiveVent": 12,
+  "organ-dnr-mismatch": 9,
+  "high-prob-low-certainty|dod_30day": 17,
+  "shap-lime-conflict|dod_30day": 62,
+  "high-prob-low-certainty|DNR": 30,
+  "high-prob-low-certainty|dialysis": 10,
+  "high-prob-low-certainty|Vasopressor": 13
+ }
+}

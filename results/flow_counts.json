@@ -1,0 +1,126 @@
+{
+ "patients_full_step2": 8169,
+ "patients_days_ge_4": 8169,
+ "windows_3day_all": 44846,
+ "DNR": {
+  "train": {
+   "windows": 10156,
+   "pos": 3032,
+   "patients": 6572
+  },
+  "validation": {
+   "windows": 1270,
+   "pos": 393,
+   "patients": 810
+  },
+  "test": {
+   "windows": 1270,
+   "pos": 408,
+   "patients": 788
+  },
+  "all": {
+   "windows": 12696,
+   "pos": 3833,
+   "patients": 8169
+  }
+ },
+ "dod_30day": {
+  "train": {
+   "windows": 17845,
+   "pos": 9260,
+   "patients": 6609
+  },
+  "validation": {
+   "windows": 2231,
+   "pos": 1257,
+   "patients": 773
+  },
+  "test": {
+   "windows": 2231,
+   "pos": 1218,
+   "patients": 788
+  },
+  "all": {
+   "windows": 22307,
+   "pos": 11735,
+   "patients": 8169
+  }
+ },
+ "Vasopressor": {
+  "train": {
+   "windows": 13730,
+   "pos": 3932,
+   "patients": 6519
+  },
+  "validation": {
+   "windows": 1716,
+   "pos": 471,
+   "patients": 817
+  },
+  "test": {
+   "windows": 1717,
+   "pos": 451,
+   "patients": 833
+  },
+  "all": {
+   "windows": 17163,
+   "pos": 4854,
+   "patients": 8169
+  }
+ },
+ "InvasiveVent": {
+  "train": {
+   "windows": 26256,
+   "pos": 20351,
+   "patients": 6568
+  },
+  "validation": {
+   "windows": 3282,
+   "pos": 2580,
+   "patients": 790
+  },
+  "test": {
+   "windows": 3283,
+   "pos": 2530,
+   "patients": 812
+  },
+  "all": {
+   "windows": 32821,
+   "pos": 25461,
+   "patients": 8169
+  }
+ },
+ "dialysis": {
+  "train": {
+   "windows": 10751,
+   "pos": 3631,
+   "patients": 6488
+  },
+  "validation": {
+   "windows": 1344,
+   "pos": 442,
+   "patients": 834
+  },
+  "test": {
+   "windows": 1344,
+   "pos": 404,
+   "patients": 849
+  },
+  "all": {
+   "windows": 13439,
+   "pos": 4477,
+   "patients": 8169
+  }
+ },
+ "patients_with_any_sample": 8169,
+ "patients_all5_tasks": 8169,
+ "pool_train_only_all5": 6487,
+ "pool_validation_only_all5": 711,
+ "pool_test_only_all5": 787,
+ "patients_in_more_than_one_split": 184,
+ "patients_one_split_not_all5": 0,
+ "pilot50_train": 25,
+ "pilot50_test": 25,
+ "main1000_validation": 500,
+ "main1000_test": 500
+}

@@ -1,0 +1,466 @@
+{
+ "n_patients": 1000,
+ "n_patient_task": 5000,
+ "acute_all_low": {
+  "k": 629,
+  "n": 1000,
+  "pct": 62.9
+ },
+ "flag1": {
+  "k": 71,
+  "n": 1000,
+  "pct": 7.1
+ },
+ "flag2": {
+  "k": 9,
+  "n": 1000,
+  "pct": 0.9
+ },
+ "flag1_or_2": {
+  "k": 72,
+  "n": 1000,
+  "pct": 7.2
+ },
+ "high_risk_by_task": {
+  "DNR": {
+   "k": 94,
+   "n": 1000,
+   "pct": 9.4
+  },
+  "dod_30day": {
+   "k": 235,
+   "n": 1000,
+   "pct": 23.5
+  },
+  "Vasopressor": {
+   "k": 85,
+   "n": 1000,
+   "pct": 8.5
+  },
+  "InvasiveVent": {
+   "k": 332,
+   "n": 1000,
+   "pct": 33.2
+  },
+  "dialysis": {
+   "k": 87,
+   "n": 1000,
+   "pct": 8.7
+  }
+ },
+ "flag3_current": {
+  "DNR": {
+   "k": 49,
+   "n": 1000,
+   "pct": 4.9
+  },
+  "dod_30day": {
+   "k": 51,
+   "n": 1000,
+   "pct": 5.1
+  },
+  "Vasopressor": {
+   "k": 51,
+   "n": 1000,
+   "pct": 5.1
+  },
+  "InvasiveVent": {
+   "k": 50,
+   "n": 1000,
+   "pct": 5.0
+  },
+  "dialysis": {
+   "k": 51,
+   "n": 1000,
+   "pct": 5.1
+  },
+  "all": {
+   "k": 252,
+   "n": 5000,
+   "pct": 5.04
+  }
+ },
+ "flag4": {
+  "DNR": {
+   "k": 29,
+   "n": 1000,
+   "pct": 2.9
+  },
+  "dod_30day": {
+   "k": 17,
+   "n": 1000,
+   "pct": 1.7
+  },
+  "Vasopressor": {
+   "k": 13,
+   "n": 1000,
+   "pct": 1.3
+  },
+  "InvasiveVent": {
+   "k": 12,
+   "n": 1000,
+   "pct": 1.2
+  },
+  "dialysis": {
+   "k": 10,
+   "n": 1000,
+   "pct": 1.0
+  },
+  "all": {
+   "k": 81,
+   "n": 5000,
+   "pct": 1.62
+  }
+ },
+ "patients_any_flag_current": {
+  "k": 302,
+  "n": 1000,
+  "pct": 30.2
+ },
+ "flag3_candidates": {
+  "20": {
+   "DNR": {
+    "coverage_median": 0.0,
+    "coverage_iqr": [
+     0.0,
+     0.0
+    ],
+    "n_in_dist": {
+     "0": 792,
+     "1": 208,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.0,
+    "flag_lowest_5pct": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK": {
+     "k": 792,
+     "n": 1000,
+     "pct": 79.2
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 87,
+     "n": 1000,
+     "pct": 8.7
+    },
+    "high_risk_n": 94,
+    "overlap_with_current_flag3": 0,
+    "spearman_with_own_agreement": 0.36
+   },
+   "dod_30day": {
+    "coverage_median": 0.0608,
+    "coverage_iqr": [
+     0.0,
+     0.0875
+    ],
+    "n_in_dist": {
+     "0": 444,
+     "1": 483,
+     "2": 73,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.0,
+    "flag_lowest_5pct": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK": {
+     "k": 444,
+     "n": 1000,
+     "pct": 44.4
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 95,
+     "n": 1000,
+     "pct": 9.5
+    },
+    "high_risk_n": 235,
+    "overlap_with_current_flag3": 0,
+    "spearman_with_own_agreement": 0.771
+   },
+   "Vasopressor": {
+    "coverage_median": 0.3453,
+    "coverage_iqr": [
+     0.3453,
+     0.3453
+    ],
+    "n_in_dist": {
+     "0": 0,
+     "1": 58,
+     "2": 942,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.0779,
+    "flag_lowest_5pct": {
+     "k": 58,
+     "n": 1000,
+     "pct": 5.8
+    },
+    "flag_none_in_topK": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "high_risk_n": 85,
+    "overlap_with_current_flag3": 47,
+    "spearman_with_own_agreement": 0.374
+   },
+   "InvasiveVent": {
+    "coverage_median": 0.2916,
+    "coverage_iqr": [
+     0.2324,
+     0.2916
+    ],
+    "n_in_dist": {
+     "0": 0,
+     "1": 0,
+     "2": 399,
+     "3": 585,
+     "4": 16,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.2324,
+    "flag_lowest_5pct": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "high_risk_n": 332,
+    "overlap_with_current_flag3": 0,
+    "spearman_with_own_agreement": 0.488
+   },
+   "dialysis": {
+    "coverage_median": 0.2675,
+    "coverage_iqr": [
+     0.1296,
+     0.2675
+    ],
+    "n_in_dist": {
+     "0": 0,
+     "1": 1,
+     "2": 329,
+     "3": 663,
+     "4": 7,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.1296,
+    "flag_lowest_5pct": {
+     "k": 292,
+     "n": 1000,
+     "pct": 29.2
+    },
+    "flag_none_in_topK": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "high_risk_n": 87,
+    "overlap_with_current_flag3": 37,
+    "spearman_with_own_agreement": 0.692
+   }
+  },
+  "30": {
+   "DNR": {
+    "coverage_median": 0.029,
+    "coverage_iqr": [
+     0.029,
+     0.029
+    ],
+    "n_in_dist": {
+     "0": 72,
+     "1": 925,
+     "2": 3,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.0,
+    "flag_lowest_5pct": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK": {
+     "k": 72,
+     "n": 1000,
+     "pct": 7.2
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 14,
+     "n": 1000,
+     "pct": 1.4
+    },
+    "high_risk_n": 94,
+    "overlap_with_current_flag3": 0,
+    "spearman_with_own_agreement": 0.434
+   },
+   "dod_30day": {
+    "coverage_median": 0.0682,
+    "coverage_iqr": [
+     0.0206,
+     0.089
+    ],
+    "n_in_dist": {
+     "0": 62,
+     "1": 549,
+     "2": 351,
+     "3": 38,
+     "4": 0,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.0,
+    "flag_lowest_5pct": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK": {
+     "k": 62,
+     "n": 1000,
+     "pct": 6.2
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 14,
+     "n": 1000,
+     "pct": 1.4
+    },
+    "high_risk_n": 235,
+    "overlap_with_current_flag3": 0,
+    "spearman_with_own_agreement": 0.771
+   },
+   "Vasopressor": {
+    "coverage_median": 0.2895,
+    "coverage_iqr": [
+     0.2895,
+     0.2895
+    ],
+    "n_in_dist": {
+     "0": 0,
+     "1": 58,
+     "2": 942,
+     "3": 0,
+     "4": 0,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.0653,
+    "flag_lowest_5pct": {
+     "k": 58,
+     "n": 1000,
+     "pct": 5.8
+    },
+    "flag_none_in_topK": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "high_risk_n": 85,
+    "overlap_with_current_flag3": 47,
+    "spearman_with_own_agreement": 0.374
+   },
+   "InvasiveVent": {
+    "coverage_median": 0.2524,
+    "coverage_iqr": [
+     0.2012,
+     0.2524
+    ],
+    "n_in_dist": {
+     "0": 0,
+     "1": 0,
+     "2": 399,
+     "3": 585,
+     "4": 16,
+     "5": 0
+    },
+    "cut_lowest_5pct": 0.2012,
+    "flag_lowest_5pct": {
+     "k": 399,
+     "n": 1000,
+     "pct": 39.9
+    },
+    "flag_none_in_topK": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "high_risk_n": 332,
+    "overlap_with_current_flag3": 44,
+    "spearman_with_own_agreement": 0.488
+   },
+   "dialysis": {
+    "coverage_median": 0.2383,
+    "coverage_iqr": [
+     0.1241,
+     0.2383
+    ],
+    "n_in_dist": {
+     "0": 0,
+     "1": 0,
+     "2": 1,
+     "3": 329,
+     "4": 663,
+     "5": 7
+    },
+    "cut_lowest_5pct": 0.1241,
+    "flag_lowest_5pct": {
+     "k": 1,
+     "n": 1000,
+     "pct": 0.1
+    },
+    "flag_none_in_topK": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "flag_none_in_topK_high_risk": {
+     "k": 0,
+     "n": 1000,
+     "pct": 0.0
+    },
+    "high_risk_n": 87,
+    "overlap_with_current_flag3": 0,
+    "spearman_with_own_agreement": 0.692
+   }
+  }
+ }
+}

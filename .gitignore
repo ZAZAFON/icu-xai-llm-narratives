@@ -1,0 +1,35 @@
+# --- never commit patient data (MIMIC-IV data use agreement) ---
+mimicdata.sql
+*.sql.gz
+DNR/
+**/out/
+!experiments/upload_interface_check/out/
+logs/
+*.csv
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.jsonl
+!experiments/upload_interface_check/out/*.jsonl
+# simulated (fictitious) data and the synthetic demo's reference run; aggregate results
+!experiments/synthetic_demo/out/
+!experiments/synthetic_demo/out/*.jsonl
+!simulated_data/*.csv
+!results/*.csv
+# --- secrets ---
+API_KEY/
+*.key
+.env
+.clasp.json
+.claude/
+.codex/
+.agents/
+# --- generated / local ---
+__pycache__/
+node_modules/
+*.pyc
+xai_dry_run/
+reports/
+*.docx
+*.pptx

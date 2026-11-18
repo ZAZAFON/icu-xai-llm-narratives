@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Risk Prediction Narrative Framework</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: #7eb8f7;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .card {
+      background: #1c1f2e;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid #2a2d3e;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: #8888aa;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      background: #0f1117;
+      color: #e0e0e0;
+      border: 1px solid #3a3d55;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      appearance: none;
+    }
+
+    .row { display: flex; gap: 16px; }
+    .row .card { flex: 1; }
+
+    /* ── Screen switching ─────────────────────────────────── */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ── Identity buttons (screen 1) ─────────────────────── */
+    .identity-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .identity-btn {
+      flex: 1;
+      padding: 32px 16px;
+      background: #1c1f2e;
+      border: 2px solid #2a2d3e;
+      border-radius: 14px;
+      color: #e0e0e0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: center;
+    }
+    .identity-btn:hover {
+      border-color: #7eb8f7;
+      color: #7eb8f7;
+      background: #1a2035;
+    }
+    .identity-btn .icon {
+      display: block;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    /* ── XAI method toggle ─────────────────────────────── */
+    .xai-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .xai-btn {
+      padding: 8px 22px;
+      border-radius: 20px;
+      border: 1.5px solid #3a3d55;
+      background: #0f1117;
+      color: #8888aa;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .xai-btn:hover { border-color: #7eb8f7; color: #7eb8f7; }
+    .xai-btn.active-shap    { border-color: #38a169; color: #38a169; background: #1a2e22; }
+    .xai-btn.active-lime    { border-color: #d69e2e; color: #d69e2e; background: #2e2a1a; }
+    .xai-btn.active-multi   { border-color: #f6ad55; color: #f6ad55; background: #2e2210; }
+    .xai-btn.active-task-dnr  { border-color: #e05c5c; color: #e05c5c; background: #2e1a1a; }
+    .xai-btn.active-task-30d  { border-color: #f6ad55; color: #f6ad55; background: #2e2410; }
+    .xai-btn.active-task-vaso { border-color: #5b8cdb; color: #5b8cdb; background: #1a1e2e; }
+    .xai-btn.active-task-vent { border-color: #68d391; color: #68d391; background: #1a2e20; }
+    .xai-btn.active-task-dial { border-color: #b794f4; color: #b794f4; background: #221a2e; }
+
+    /* ── General buttons ─────────────────────────────────── */
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: #3a7bd5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 16px;
+    }
+    .btn-primary:hover { background: #2e64b8; }
+    .btn-primary:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: transparent;
+      color: #8888aa;
+      border: 1px solid #3a3d55;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: all 0.15s;
+    }
+    .btn-back:hover { color: #e0e0e0; border-color: #666; }
+
+    /* ── Result boxes ────────────────────────────────────── */
+    .result-box {
+      background: #0f1117;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #ccc;
+      white-space: pre-wrap;
+      border: 1px solid #2a2d3e;
+    }
+    .result-box.features { color: #7eb8f7; font-family: monospace; }
+    .result-box.doctor   { color: #b8e0b8; }
+    .result-box.family   { color: #e0c8f0; }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #666;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── XAI badge ───────────────────────────────────────── */
+    .xai-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: none;
+      letter-spacing: 0.05em;
+    }
+    .xai-badge.SHAP    { background: #1a2e22; color: #38a169; border: 1px solid #38a169; }
+    .xai-badge.LIME    { background: #2e2a1a; color: #d69e2e; border: 1px solid #d69e2e; }
+
+    /* ── Role tag ────────────────────────────────────────── */
+    .role-tag {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: none;
+      letter-spacing: 0.03em;
+      background: #1a2035;
+      color: #7eb8f7;
+      border: 1px solid #3a5a8a;
+    }
+
+    /* ── XAI images ──────────────────────────────────────── */
+    #xaiImageWrap {
+      margin-top: 14px;
+      display: none;
+      text-align: center;
+    }
+    #xaiImageWrap img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #2a2d3e;
+    }
+    #xaiImageWrap .img-caption {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 6px;
+    }
+
+    /* ── spinner ──────────────────────────────────────────── */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid #555;
+      border-top-color: #7eb8f7;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Top info bar ────────────────────────────────────── */
+    .info-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .info-chip {
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: #1c1f2e;
+      border: 1px solid #2a2d3e;
+      color: #aaa;
+    }
+
+    /* ── Chat box ────────────────────────────────────────── */
+    .chat-history {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 4px 0;
+      margin-bottom: 12px;
+    }
+    .chat-msg {
+      margin: 6px 0;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      max-width: 88%;
+      word-break: break-word;
+    }
+    .chat-msg.user {
+      background: #1a2e4a;
+      color: #9ecffa;
+      margin-left: auto;
+      text-align: right;
+    }
+    .chat-msg.assistant-doctor {
+      background: #1a2e22;
+      color: #b8e0b8;
+    }
+    .chat-msg.assistant-family {
+      background: #2a1c35;
+      color: #e0c8f0;
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .chat-input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      background: #0f1117;
+      color: #e0e0e0;
+      border: 1px solid #3a3d55;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .chat-input-row input:focus {
+      outline: none;
+      border-color: #7eb8f7;
+    }
+    .btn-send {
+      padding: 10px 20px;
+      background: #3a7bd5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-send:hover { background: #2e64b8; }
+    .btn-send:disabled { background: #333; color: #666; cursor: not-allowed; }
+    .chat-loading {
+      font-size: 0.82rem;
+      color: #666;
+      padding: 4px 0;
+      display: none;
+    }
+
+    /* ── Chat quick-prompt chips (show what can be asked) ── */
+    .suggest-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .suggest-chip {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: #1c1f2e;
+      border: 1px solid #2a2d3e;
+      color: #8888aa;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .suggest-chip:hover { border-color: #7eb8f7; color: #7eb8f7; }
+  </style>
+</head>
+<body>
+
+  <h1>🏥 Medical Risk Explanation Demo</h1>
+
+  <!-- ══════════════════════════════════════════════════════
+       Screen 1: Identity selection
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen1" class="screen active">
+    <div class="card">
+      <label>Patient ID (optional — leave blank to use global data)</label>
+      <input type="text" id="patientIdInput"
+             placeholder="Enter Patient ID (may be left blank)"
+             style="width:100%;padding:10px 14px;background:#0f1117;color:#e0e0e0;
+                    border:1px solid #3a3d55;border-radius:8px;font-size:1rem;">
+    </div>
+    <div class="card" id="identityRow">
+      <label>Select your role</label>
+      <div class="identity-row">
+        <button class="identity-btn" onclick="selectIdentity('doctor')">
+          <span class="icon">👨‍⚕️</span>
+          Physician / Clinician
+        </button>
+        <button class="identity-btn" onclick="selectIdentity('family')">
+          <span class="icon">👨‍👩‍👧</span>
+          Family Member
+        </button>
+        <button class="identity-btn" onclick="selectIdentity('researcher')"
+                style="border-color:#a78bfa;">
+          <span class="icon">🛡️</span>
+          Algorithmic Steward
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       Screen 2: Customization settings
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen2" class="screen">
+    <button class="btn-back" onclick="goTo(1)">← Back</button>
+
+    <!-- Doctor settings -->
+    <div id="doctorSettings" style="display:none;">
+      <div class="card">
+        <label>Doctor Role</label>
+        <select id="doctorRole">
+          <option value="doctor">General Physician</option>
+          <option value="rt">Respiratory Therapist (RT)</option>
+          <option value="nurse">Nurse</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Family settings -->
+    <div id="familySettings" style="display:none;">
+      <div class="card">
+        <label>Personal Values or Beliefs (optional)</label>
+        <textarea id="personalValues" rows="2"
+          placeholder='e.g., "I&#39;m a Christian" or "My family would want to know all the options"'
+          style="width:100%;padding:10px 14px;background:#0f1117;color:#e0e0e0;
+                 border:1px solid #3a3d55;border-radius:8px;font-size:0.95rem;resize:vertical;font-family:inherit;"></textarea>
+        <div style="font-size:0.72rem;color:#8888aa;margin-top:6px;">
+          Optional — if you'd like us to consider your personal values, faith, or beliefs when explaining results, you can briefly describe them here. If left blank, we'll use a neutral tone and won't assume anything about your beliefs.
+        </div>
+      </div>
+      <div class="card">
+        <label>Explanation Detail</label>
+        <select id="education">
+          <option value="0">Regular explanation</option>
+          <option value="1">Simpler explanation, please</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goToResult()">Next →</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       Screen 3: Results
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen3" class="screen">
+    <button class="btn-back" onclick="goBackToSettings()">← Back to Settings</button>
+
+    <!-- Top info bar -->
+    <div class="info-bar">
+      <span class="info-chip" id="patientChip">—</span>
+      <span class="info-chip" id="identityChip">—</span>
+      <span class="info-chip" id="roleChip"     style="display:none;"></span>
+      <span class="info-chip" id="valuesChip" style="display:none;"></span>
+    </div>
+
+    <!-- ══ Doctor View ══════════════════════════════════════ -->
+    <div id="doctorView" style="display:none;">
+
+      <!-- Risk info + family-visibility control status -->
+      <div class="card" id="gateStatusCard" style="display:none;">
+        <div class="section-title">🔐 Risk Info / Family Visibility Control</div>
+        <div id="gateStatusText" style="font-size:0.85rem;line-height:1.8;color:#b8c0d8;white-space:pre-wrap;">— loading risk info —</div>
+        <div style="margin-top:10px;border-top:1px solid #2a2d3e;padding-top:10px;">
+          <button class="btn-send" style="padding:6px 12px;font-size:0.78rem;" onclick="batchApproveObjective()">📦 Batch Approve Objective Tasks (Shock / Ventilation / Dialysis)</button>
+          <div style="font-size:0.72rem;color:#8888aa;margin-top:6px;">Regenerates and approves the LIME explanation for these 3 non-sensitive tasks in one click, so they can be shown to the family without reviewing each one individually. Mortality and DNR always require individual review.</div>
+          <div id="batchApproveResult" style="display:none;margin-top:8px;font-size:0.78rem;color:#8fd19e;white-space:pre-wrap;"></div>
+        </div>
+      </div>
+
+      <!-- Cross-task consistency check (Error Flag) -->
+      <div class="card" id="errorFlagCard" style="display:none;">
+        <div class="section-title">⚠️ Cross-Task Consistency Check</div>
+        <div id="errorFlagText" style="font-size:0.85rem;line-height:1.8;color:#b8c0d8;white-space:pre-wrap;">— checking —</div>
+      </div>
+
+      <!-- XAI method toggle (independent switches) -->
+      <div class="card">
+        <label>XAI Explanation Method <span style="color:#555;font-size:0.72rem;font-weight:400;">(multiple allowed)</span></label>
+        <div class="xai-row" id="xaiBtnGroup">
+          <button class="xai-btn active-shap" data-method="SHAP">SHAP</button>
+          <button class="xai-btn"             data-method="LIME">LIME</button>
+        </div>
+      </div>
+
+      <!-- Task toggle (independent switches, rendered dynamically per the Staged Safety Gate) -->
+      <div class="card" id="taskToggleCard">
+        <label>Prediction Task <span style="color:#555;font-size:0.72rem;font-weight:400;">(multiple allowed; unlocks progressively by risk tier)</span></label>
+        <div class="xai-row" id="taskBtnGroup"></div>
+      </div>
+
+      <!-- Results card grid -->
+      <div id="resultsGrid" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:4px;"></div>
+
+      <!-- Family integrated-summary review (HITL: reviews the text the family will actually see, not the physician's own explanations above) -->
+      <div class="card" id="familySummaryReviewCard" style="display:none;">
+        <div class="section-title">📋 Family Integrated-Summary Review</div>
+        <div style="font-size:0.76rem;color:#8888aa;margin-bottom:10px;">
+          This text is what the family will actually see as the "integrated risk summary" — it requires physician approval/editing before the family can view it.
+        </div>
+        <button class="btn-send" onclick="generateFamilySummaryDraft()">Generate / Update Family Summary Draft</button>
+        <div id="familySummaryDraftBox" style="display:none;margin-top:10px;">
+          <div id="familyBiasFlag" style="display:none;font-size:0.74rem;color:#e05c5c;background:#2e1a1a;border:1px solid #e05c5c55;border-radius:6px;padding:4px 8px;margin-bottom:8px;"></div>
+          <div class="result-box family" id="familySummaryDraftText" style="margin-bottom:8px;"></div>
+          <div id="familySummaryReviewStatus" style="font-size:0.72rem;color:#8888aa;margin-bottom:6px;"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-send" style="background:#38a169;padding:6px 12px;font-size:0.78rem;" onclick="reviewFamilySummary('approve')">✓ Approve</button>
+            <button class="btn-send" style="background:#e05c5c;padding:6px 12px;font-size:0.78rem;" onclick="reviewFamilySummary('reject')">✗ Reject</button>
+            <button class="btn-send" style="background:#3a7bd5;padding:6px 12px;font-size:0.78rem;" onclick="startEditFamilySummary()">✎ Edit</button>
+            <button class="btn-back" style="margin-bottom:0;padding:6px 12px;font-size:0.78rem;" onclick="clearFamilySummaryReview()">🗑 Reset (revert to pending review)</button>
+          </div>
+          <div id="familySummaryEditBox" style="display:none;margin-top:8px;">
+            <textarea id="familySummaryEditText" style="width:100%;min-height:90px;background:#0f1117;color:#e0e0e0;border:1px solid #3a3d55;border-radius:8px;padding:8px;font-size:0.85rem;"></textarea>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-send" onclick="saveEditFamilySummary()">Save Edit</button>
+              <button class="btn-back" style="margin-bottom:0;" onclick="document.getElementById('familySummaryEditBox').style.display='none';">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat (doctor version) -->
+      <div class="card">
+        <div class="section-title">💬 Chat Assistant</div>
+        <div class="chat-history" id="doctorChatHistory"></div>
+        <div class="chat-loading" id="doctorChatLoading"><span class="spinner"></span>Generating a reply...</div>
+        <div class="suggest-chip-row" id="doctorSuggestRow"></div>
+        <div class="chat-input-row">
+          <input type="text" id="doctorChatInput" placeholder="Type a question and press Enter..."
+                 onkeydown="if(event.key==='Enter') sendChat('doctor')">
+          <button class="btn-send" id="doctorSendBtn" onclick="sendChat('doctor')">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ Family View ══════════════════════════════════════ -->
+    <div id="familyView" style="display:none;">
+
+      <!-- Five-task cards -->
+      <div id="familyTaskGrid" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;"></div>
+
+      <!-- Integrated summary -->
+      <div class="card">
+        <div class="section-title">🔗 Integrated Risk Summary</div>
+        <div id="familyMultiSummary"
+             style="line-height:1.75;white-space:pre-wrap;color:#e0c8f0;font-size:0.95rem;min-height:60px;">
+          — loading —</div>
+      </div>
+
+      <!-- Chat (family version) -->
+      <div class="card">
+        <div class="section-title">💬 Chat Assistant</div>
+        <div class="chat-history" id="familyChatHistory"></div>
+        <div class="chat-loading" id="familyChatLoading"><span class="spinner"></span>Generating a reply...</div>
+        <div class="suggest-chip-row" id="familySuggestRow"></div>
+        <div class="chat-input-row">
+          <input type="text" id="familyChatInput" placeholder="Type a question and press Enter..."
+                 onkeydown="if(event.key==='Enter') sendChat('family')">
+          <button class="btn-send" id="familySendBtn" onclick="sendChat('family')">Send</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end screen3 -->
+
+  <!-- ══════════════════════════════════════════════════════
+       Screen 4: Error Analysis (researcher)
+  ══════════════════════════════════════════════════════ -->
+  <div id="screen4" class="screen">
+    <button class="btn-back" onclick="goTo(1)">← Back</button>
+    <h1>🔬 Error Analysis — Prediction Model</h1>
+
+    <!-- Task selection (independent switches) -->
+    <div class="card">
+      <label>Prediction Task <span style="color:#555;font-size:0.72rem;font-weight:400;">(multiple allowed)</span></label>
+      <div class="xai-row" id="errorTaskBtnGroup">
+        <button class="xai-btn active-task-dnr" data-etask="DNR">DNR (do-not-resuscitate)</button>
+        <button class="xai-btn" data-etask="dod_30day">30-day mortality</button>
+        <button class="xai-btn" data-etask="Vasopressor">Shock</button>
+        <button class="xai-btn" data-etask="InvasiveVent">Ventilation</button>
+        <button class="xai-btn" data-etask="dialysis">Dialysis</button>
+      </div>
+    </div>
+
+    <!-- Analysis sections (independent switches) -->
+    <div class="card">
+      <label>Analysis Sections <span style="color:#555;font-size:0.72rem;font-weight:400;">(multiple allowed)</span></label>
+      <div class="xai-row" id="errorSectionBtnGroup">
+        <button class="xai-btn active-task-dnr"  data-section="metrics">Model Metrics</button>
+        <button class="xai-btn active-task-30d"  data-section="errortree">Error-Analysis Decision Tree</button>
+        <button class="xai-btn active-task-vaso" data-section="pdp">PDP (Partial Dependence)</button>
+        <button class="xai-btn active-lime"      data-section="shap">SHAP Scatter Plot</button>
+        <button class="xai-btn" data-section="llm"
+                style="border-color:#a78bfa;color:#a78bfa;background:#1a1535;">LLM Analysis</button>
+      </div>
+    </div>
+
+    <!-- Analysis results grid (per-task cards) -->
+    <div id="errorResultsGrid" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;"></div>
+
+    <!-- Researcher chatbot -->
+    <div class="card">
+      <label>💬 Discuss the Analysis</label>
+      <div id="researcherChatHistory"
+           style="min-height:120px;max-height:340px;overflow-y:auto;
+                  margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">
+      </div>
+      <div id="researcherLoading" class="loading" style="display:none;">Generating analysis...</div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="researcherInput" placeholder="Ask a question, e.g., What do the FP patients have in common?"
+               style="flex:1;padding:10px 14px;background:#0f1117;color:#e0e0e0;
+                      border:1px solid #3a3d55;border-radius:8px;font-size:0.95rem;"
+               onkeydown="if(event.key==='Enter') sendResearcherChat()">
+        <button id="researcherSendBtn" onclick="sendResearcherChat()"
+                style="padding:10px 20px;background:#7c3aed;border:none;border-radius:8px;
+                       color:#fff;font-size:0.95rem;cursor:pointer;">Send</button>
+      </div>
+    </div>
+  </div><!-- end screen4 -->
+
+  <script>
+    // ── State ─────────────────────────────────────────────────
+    var currentIdentity  = "";   // "doctor" | "family"
+    var currentPatientId = "";   // patient ID
+    var selectedXAI      = "SHAP";
+    var selectedTask     = "DNR";
+    var activeClassMap   = { SHAP: "active-shap", LIME: "active-lime" };
+    var activeTaskMap    = { DNR: "active-task-dnr", dod_30day: "active-task-30d", Vasopressor: "active-task-vaso",
+                             InvasiveVent: "active-task-vent", dialysis: "active-task-dial" };
+
+    // ── Clinician toggle state (independent switches in a Set) ──
+    var activeXAI     = new Set(["SHAP"]);
+    var activeTasks   = new Set(["Vasopressor"]);  // safe default: start with acute organ failure, never with DNR
+    var resultCache   = {};          // "SHAP_DNR" → GAS response
+    var loadingCombos = new Set();   // combo keys being fetched
+
+    // ── Staged disclosure gate state ─────────────────────────
+    var ACUTE_TASK_LIST = ["Vasopressor", "InvasiveVent", "dialysis"];
+    var gateState = null;  // result of checkDisplayGates()
+    var errorFlagContextText = "";  // plain-text error-flag result for the chat context
+
+    var doctorChatHistory = [];  // [{role, content}]
+    var familyChatHistory = [];
+    var xaiContextDoc        = "";    // context string for the clinician chat
+    var xaiContextFam        = "";    // context string for the family chat
+    var errorAnalysisContext = "";
+    var researcherChatHistory = [];
+
+    // ── Error analysis state ─────────────────────────────────
+    var activeErrorTasks    = new Set(["DNR"]);
+    var activeErrorSections = new Set(["metrics","errortree","pdp","shap","llm"]);
+    var errorCache          = {};
+    var errorLoadingTasks   = new Set();
+    var errSectionClassMap  = {
+      metrics: "active-task-dnr", errortree: "active-task-30d", pdp: "active-task-vaso",
+      shap: "active-lime", llm: ""
+    };
+
+    // ── Screen switching ─────────────────────────────────────
+    function goTo(n) {
+      document.querySelectorAll(".screen").forEach(function(s) {
+        s.classList.remove("active");
+      });
+      document.getElementById("screen" + n).classList.add("active");
+    }
+
+    function goBackToSettings() {
+      // clear the chat history
+      doctorChatHistory = [];
+      familyChatHistory = [];
+      document.getElementById("doctorChatHistory").innerHTML = "";
+      document.getElementById("familyChatHistory").innerHTML = "";
+      goTo(2);
+    }
+
+    // ── Screen 1: choose the identity ────────────────────────
+    function selectIdentity(identity) {
+      var pid = document.getElementById("patientIdInput").value.trim();
+      currentPatientId = pid;  // empty = global data
+      currentIdentity  = identity;
+      if (identity === "researcher") {
+        goTo(4);
+        activeErrorTasks    = new Set(["DNR"]);
+        activeErrorSections = new Set(["metrics","errortree","pdp","shap","llm"]);
+        errorCache = {}; errorLoadingTasks = new Set();
+        initErrorToggles();
+        document.getElementById("errorResultsGrid").innerHTML = "";
+        renderErrorGrid();
+        return;
+      }
+      document.getElementById("doctorSettings").style.display =
+        identity === "doctor" ? "block" : "none";
+      document.getElementById("familySettings").style.display =
+        identity === "family" ? "block" : "none";
+      goTo(2);
+    }
+
+    // ── Screen 2 -> 3: next, update the info bar, run ─────────
+    function goToResult() {
+      // update the info bar
+      document.getElementById("identityChip").textContent =
+        currentIdentity === "doctor" ? "👨‍⚕️ Physician / Clinician" : "👨‍👩‍👧 Family Member";
+      document.getElementById("patientChip").textContent = currentPatientId ? "🪪 " + currentPatientId : "🌐 Global Data";
+
+      var roleChip   = document.getElementById("roleChip");
+      var valuesChip = document.getElementById("valuesChip");
+
+      if (currentIdentity === "doctor") {
+        var roleVal = document.getElementById("doctorRole").value;
+        roleChip.textContent = doctorRoleLabel(roleVal);
+        roleChip.style.display = "inline-block";
+        valuesChip.style.display = "none";
+        // doctorRoleTag removed (now shown in card header)
+        document.getElementById("doctorView").style.display = "block";
+        document.getElementById("familyView").style.display = "none";
+      } else {
+        var valuesVal = document.getElementById("personalValues").value.trim();
+        if (valuesVal) {
+          valuesChip.textContent = "💬 Personal values shared";
+          valuesChip.style.display = "inline-block";
+        } else {
+          valuesChip.style.display = "none";
+        }
+        roleChip.style.display = "none";
+        document.getElementById("familyView").style.display = "block";
+        document.getElementById("doctorView").style.display = "none";
+      }
+
+      // clear the chat
+      doctorChatHistory = [];
+      familyChatHistory = [];
+      document.getElementById("doctorChatHistory").innerHTML = "";
+      document.getElementById("familyChatHistory").innerHTML = "";
+
+      // reset the clinician toggle state
+      if (currentIdentity === "doctor") {
+        activeXAI     = new Set(["SHAP"]);
+        activeTasks   = new Set(["Vasopressor"]);  // safe default: start with acute organ failure, never with DNR
+        resultCache   = {};
+        loadingCombos = new Set();
+        selectedXAI   = "SHAP";
+        selectedTask  = "Vasopressor";
+        gateState     = null;
+        document.querySelectorAll("#xaiBtnGroup .xai-btn").forEach(function(b) {
+          b.classList.remove("active-shap","active-lime","active-anchors","active-multi");
+          if (activeXAI.has(b.dataset.method)) b.classList.add(activeClassMap[b.dataset.method]);
+        });
+      }
+
+      goTo(3);
+      if (currentIdentity === "doctor") {
+        document.getElementById("resultsGrid").innerHTML = "";
+        renderTaskToggleButtons();
+        updateGateStatusUI();
+        renderDoctorGrid();
+        google.script.run
+          .withSuccessHandler(function(gs) {
+            gateState = gs;
+            renderTaskToggleButtons();
+            updateGateStatusUI();
+            updateDoctorChatContext();
+          })
+          .withFailureHandler(function() { /* query failed: keep the safe default (acute tasks only) */ })
+          .checkDisplayGates(currentPatientId);
+        updateErrorFlagUI(null);
+        resetFamilySummaryReviewUI();
+        if (currentPatientId) {
+          google.script.run
+            .withSuccessHandler(function(ef) { updateErrorFlagUI(ef); updateDoctorChatContext(); })
+            .withFailureHandler(function() { updateErrorFlagUI(null); })
+            .checkErrorFlags(currentPatientId);
+          google.script.run
+            .withSuccessHandler(function(review) { loadExistingFamilySummaryReview(review); })
+            .withFailureHandler(function() {})
+            .getFamilySummaryReview(currentPatientId);
+        }
+      } else {
+        document.getElementById("familyTaskGrid").innerHTML = "";
+        document.getElementById("familyMultiSummary").textContent = "— loading —";
+        runMultiTask();
+      }
+    }
+
+    // ── XAI toggle (clinician screen 3, independent switches) ──
+    document.querySelectorAll("#xaiBtnGroup .xai-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var method = btn.dataset.method;
+        if (activeXAI.has(method)) {
+          activeXAI.delete(method);
+          btn.classList.remove(activeClassMap[method] || "active-shap");
+        } else {
+          activeXAI.add(method);
+          btn.classList.add(activeClassMap[method] || "active-shap");
+        }
+        selectedXAI = activeXAI.size > 0 ? Array.from(activeXAI)[0] : "SHAP";
+        doctorChatHistory = [];
+        document.getElementById("doctorChatHistory").innerHTML = "";
+        renderDoctorGrid();
+      });
+    });
+
+    // ── Task toggle (rendered from the staged disclosure gate, no longer static buttons) ──
+    // dod_30day and DNR are physician-switched tasks: opening and closing are both synced to the back end
+    // via setTaskOpenState(), because family visibility of these two depends entirely on this persisted state,
+    // not on a temporary UI state in the physician's browser
+    var GATED_TASKS = ["dod_30day", "DNR"];
+
+    function syncTaskOpenState(task, isOpen) {
+      if (!currentPatientId || !gateState) return;
+      if (task === "dod_30day") gateState.mortalityOpenedByDoctor = isOpen;
+      if (task === "DNR")       gateState.dnrOpenedByDoctor       = isOpen;
+      google.script.run.setTaskOpenState(currentPatientId, task, isOpen);
+      updateGateStatusUI();
+      updateDoctorChatContext();
+    }
+
+    function makeTaskToggleBtn(task) {
+      var btn = document.createElement("button");
+      btn.className = "xai-btn" + (activeTasks.has(task) ? (" " + activeTaskMap[task]) : "");
+      btn.dataset.task = task;
+      btn.textContent = taskLabel(task);
+      btn.addEventListener("click", function() {
+        var isGatedTask = GATED_TASKS.indexOf(task) !== -1;
+        if (activeTasks.has(task)) {
+          activeTasks.delete(task);
+          if (isGatedTask) syncTaskOpenState(task, false);
+        } else {
+          activeTasks.add(task);
+          if (isGatedTask) syncTaskOpenState(task, true);
+        }
+        selectedTask = activeTasks.size > 0 ? Array.from(activeTasks)[0] : "Vasopressor";
+        doctorChatHistory = [];
+        document.getElementById("doctorChatHistory").innerHTML = "";
+        renderTaskToggleButtons();
+        renderDoctorGrid();
+      });
+      return btn;
+    }
+
+    // unlocked but not yet opened by the physician: show the "🔓 Turn on..." button; once opened: a normal toggle
+    function appendGatedTaskButton(group, task, openLabel) {
+      if (activeTasks.has(task)) {
+        group.appendChild(makeTaskToggleBtn(task));
+        return;
+      }
+      var openBtn = document.createElement("button");
+      openBtn.className = "xai-btn";
+      openBtn.style.borderColor = "#a78bfa";
+      openBtn.style.color = "#a78bfa";
+      openBtn.textContent = openLabel;
+      openBtn.addEventListener("click", function() {
+        activeTasks.add(task);
+        selectedTask = task;
+        doctorChatHistory = [];
+        document.getElementById("doctorChatHistory").innerHTML = "";
+        syncTaskOpenState(task, true);
+        renderTaskToggleButtons();
+        renderDoctorGrid();
+      });
+      group.appendChild(openBtn);
+    }
+
+    function renderTaskToggleButtons() {
+      var group = document.getElementById("taskBtnGroup");
+      if (!group) return;
+      group.innerHTML = "";
+
+      ACUTE_TASK_LIST.forEach(function(t) { group.appendChild(makeTaskToggleBtn(t)); });
+
+      // 2026-07-06 (later fix): whatever the risk, the physician can open or close these two at any time
+      // (risk values are reference information in the status card and no longer block buttons)
+      appendGatedTaskButton(group, "dod_30day", "🔓 Turn On 30-Day Mortality Display");
+      appendGatedTaskButton(group, "DNR", "🔓 Turn On DNR Communication Support");
+    }
+
+    function updateGateStatusUI() {
+      var card = document.getElementById("gateStatusCard");
+      var text = document.getElementById("gateStatusText");
+      if (!card || !text) return;
+      card.style.display = "block";
+
+      if (!currentPatientId) {
+        text.textContent = "No Patient ID entered yet, so personalized risk info cannot be shown. 30-day mortality and DNR communication support can still be turned on manually, " +
+          "but without a Patient ID they cannot be synced to the family version.";
+        return;
+      }
+      if (!gateState) {
+        text.textContent = "— loading risk info —";
+        return;
+      }
+
+      var acuteLine = gateState.acute.map(function(a) {
+        var val = a.probability !== null ? (a.probability * 100).toFixed(0) + "%" : "—";
+        return taskLabel(a.task) + " " + val + (a.highRisk ? " (high risk)" : "");
+      }).join(", ");
+
+      var mVal = gateState.mortality.probability !== null ? (gateState.mortality.probability * 100).toFixed(0) + "%" : "—";
+      var dVal = gateState.dnr.probability !== null ? (gateState.dnr.probability * 100).toFixed(0) + "%" : "—";
+
+      var lines = [];
+      lines.push("Acute organ dysfunction: " + acuteLine);
+      lines.push("30-day mortality: " + mVal + (gateState.mortality.highRisk ? " (high risk)" : "") +
+        "  → Family version: " + (gateState.mortalityOpenedByDoctor ? "currently visible" : "not yet visible (click the button above to turn it on)"));
+      lines.push("DNR: " + dVal + (gateState.dnr.highRisk ? " (high risk)" : "") +
+        "  → Family version: " + (gateState.dnrOpenedByDoctor ? "currently visible" : "not yet visible (click the button above to turn it on)"));
+      lines.push("(Risk values are for reference only — whether 30-day mortality and DNR communication support are shown is entirely up to the physician, regardless of risk level)");
+
+      text.textContent = lines.join("\n");
+    }
+
+    // ── Error flags (cross-task consistency check) ───────────
+    function updateErrorFlagUI(data) {
+      var card = document.getElementById("errorFlagCard");
+      var text = document.getElementById("errorFlagText");
+      if (!card || !text) return;
+
+      if (!currentPatientId) { card.style.display = "none"; errorFlagContextText = ""; return; }
+      card.style.display = "block";
+
+      if (data === null) { text.textContent = "— checking —"; errorFlagContextText = ""; return; }
+
+      var flags = data.flags || [];
+      if (flags.length === 0) {
+        text.textContent = "No clear cross-task inconsistency detected.";
+        errorFlagContextText = "Cross-task consistency check: no clear cross-task inconsistency detected.";
+        return;
+      }
+      text.innerHTML = flags.map(function(f) {
+        var color = f.severity === "warning" ? "#f6ad55" : "#7eb8f7";
+        return "<div style='margin-bottom:6px;'><span style='color:" + color + ";'>●</span> " + f.message + "</div>";
+      }).join("");
+      errorFlagContextText = "Cross-task consistency check (" + flags.length + " flag(s) detected):\n" +
+        flags.map(function(f) { return "- " + f.message; }).join("\n");
+    }
+
+    // ── Helpers ─────────────────────────────────────────────────
+    function taskLabel(task) {
+      var map = {
+        DNR:          "DNR (do-not-resuscitate)",
+        dod_30day:    "30-day mortality",
+        Vasopressor:  "Shock",
+        InvasiveVent: "Ventilation",
+        dialysis:     "Dialysis",
+        Multi:        "DNR, 30-day mortality, shock, ventilation, and dialysis — combined analysis"
+      };
+      return map[task] || task;
+    }
+
+    function doctorRoleLabel(val) {
+      if (val === "rt")    return "Respiratory Therapist (RT)";
+      if (val === "nurse") return "Nurse";
+      return "General Physician";
+    }
+
+    function predictionLabel(prediction) {
+      if (prediction === 1 || prediction === "1") return "High Risk";
+      if (prediction === 0 || prediction === "0") return "Low Risk";
+      return "No prediction yet";
+    }
+
+    function probabilityLabel(probability) {
+      if (probability === null || probability === undefined || probability === "") return "Probability: —";
+      var p = Number(probability);
+      if (isNaN(p)) return "Probability: —";
+      return "Probability: " + (p * 100).toFixed(1) + "%";
+    }
+
+    // Family-version only: does not reveal exact percentages, only the semantic risk-band label
+    function riskBandLabel(probability) {
+      if (probability === null || probability === undefined || probability === "") return "Risk: —";
+      var p = Number(probability);
+      if (isNaN(p)) return "Risk: —";
+      var band = p >= 0.80 ? "High" : p >= 0.65 ? "Moderately High" : p >= 0.50 ? "Moderate" : p >= 0.35 ? "Moderately Low" : "Low";
+      return "Risk: " + band;
+    }
+
+    function predictionBadgeHtml(prediction, probability, color) {
+      var hasProb = !(probability === null || probability === undefined || probability === "");
+      var p = hasProb ? Number(probability) : NaN;
+      var riskColor = prediction === 1 || prediction === "1" ? "#e05c5c"
+                    : prediction === 0 || prediction === "0" ? "#68d391"
+                    : "#8888aa";
+      return "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 10px;'>" +
+        "<span style='font-size:0.76rem;color:" + riskColor + ";background:#0f1117;border:1px solid " + riskColor + "55;border-radius:6px;padding:3px 8px;'>" +
+        predictionLabel(prediction) + "</span>" +
+        "<span style='font-size:0.76rem;color:" + (color || "#b8c0d8") + ";background:#0f1117;border:1px solid " + (color || "#3a3d55") + "55;border-radius:6px;padding:3px 8px;'>" +
+        (isNaN(p) ? "Probability: —" : probabilityLabel(p)) + "</span>" +
+        "</div>";
+    }
+
+    // Family-version-only badge: does not show exact percentages, only the risk band
+    function predictionBadgeHtmlFamily(prediction, probability, color) {
+      var hasProb = !(probability === null || probability === undefined || probability === "");
+      var p = hasProb ? Number(probability) : NaN;
+      var riskColor = prediction === 1 || prediction === "1" ? "#e05c5c"
+                    : prediction === 0 || prediction === "0" ? "#68d391"
+                    : "#8888aa";
+      return "<div style='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 10px;'>" +
+        "<span style='font-size:0.76rem;color:" + riskColor + ";background:#0f1117;border:1px solid " + riskColor + "55;border-radius:6px;padding:3px 8px;'>" +
+        predictionLabel(prediction) + "</span>" +
+        "<span style='font-size:0.76rem;color:" + (color || "#b8c0d8") + ";background:#0f1117;border:1px solid " + (color || "#3a3d55") + "55;border-radius:6px;padding:3px 8px;'>" +
+        (isNaN(p) ? "Risk: —" : riskBandLabel(p)) + "</span>" +
+        "</div>";
+    }
+
+    // runAI() removed — doctor view now uses renderDoctorGrid() / fetchCombo()
+
+    // ── Chat quick-prompt chips (in-scope questions; different for clinicians and families) ──
+    // Note: no fixed prompts about DNR / mortality, because whether these are shown depends on
+    // the staged safety gate and differs between patients, so they cannot be fixed prompts
+    var DOCTOR_CHAT_SUGGESTIONS = [
+      "What are the key features driving this prediction?",
+      "How should I interpret the SHAP / LIME results?",
+      "Which risk indicators should I focus on right now?",
+      "What does this result mean clinically?"
+    ];
+    var FAMILY_CHAT_SUGGESTIONS = [
+      "What does this result mean?",
+      "What should we be paying attention to right now?",
+      "How should I understand this explanation?",
+      "How can I bring this up with the care team?"
+    ];
+
+    function renderSuggestChips(viewRole) {
+      var rowId = viewRole === "doctor" ? "doctorSuggestRow" : "familySuggestRow";
+      var row = document.getElementById(rowId);
+      if (!row || row.childElementCount > 0) return;  // render only once
+      var suggestions = viewRole === "doctor" ? DOCTOR_CHAT_SUGGESTIONS : FAMILY_CHAT_SUGGESTIONS;
+      suggestions.forEach(function(text) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "suggest-chip";
+        chip.textContent = text;
+        chip.addEventListener("click", function() {
+          var inputId = viewRole === "doctor" ? "doctorChatInput" : "familyChatInput";
+          var input = document.getElementById(inputId);
+          if (input) { input.value = text; input.focus(); }
+        });
+        row.appendChild(chip);
+      });
+    }
+    renderSuggestChips("doctor");
+    renderSuggestChips("family");
+
+    // ── Send chat ────────────────────────────────────────────
+    function sendChat(viewRole) {
+      var inputId   = viewRole === "doctor" ? "doctorChatInput"   : "familyChatInput";
+      var historyId = viewRole === "doctor" ? "doctorChatHistory" : "familyChatHistory";
+      var loadingId = viewRole === "doctor" ? "doctorChatLoading" : "familyChatLoading";
+      var sendBtnId = viewRole === "doctor" ? "doctorSendBtn"     : "familySendBtn";
+      var history   = viewRole === "doctor" ? doctorChatHistory : familyChatHistory;
+      var personalValues = currentIdentity === "family"
+                      ? (document.getElementById("personalValues") ? document.getElementById("personalValues").value : "") : "";
+      var education = currentIdentity === "family"
+                      ? (document.getElementById("education") ? document.getElementById("education").value : "0") : "0";
+
+      var input = document.getElementById(inputId);
+      var msg   = input.value.trim();
+      if (!msg) return;
+
+      input.value = "";
+      document.getElementById(sendBtnId).disabled = true;
+      document.getElementById(loadingId).style.display = "block";
+
+      appendChatMsg(historyId, "user", msg, viewRole);
+      history.push({ role: "user", content: msg });
+
+      google.script.run
+        .withSuccessHandler(function(reply) {
+          document.getElementById(loadingId).style.display = "none";
+          document.getElementById(sendBtnId).disabled = false;
+          appendChatMsg(historyId, "assistant", reply, viewRole);
+          history.push({ role: "assistant", content: reply });
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById(loadingId).style.display = "none";
+          document.getElementById(sendBtnId).disabled = false;
+          appendChatMsg(historyId, "assistant", "Error: " + (err.message || String(err)), viewRole);
+        })
+        .agentChat(msg, history, viewRole, personalValues, education, selectedTask, selectedXAI, currentPatientId,
+                   viewRole === "doctor" ? xaiContextDoc : xaiContextFam,
+                   viewRole === "doctor" ? getFirstActiveImage() : "");
+    }
+
+    // ── Error analysis (screen 4) ────────────────────────────
+    function initErrorToggles() {
+      document.querySelectorAll("#errorTaskBtnGroup .xai-btn").forEach(function(b) {
+        b.classList.remove("active-task-dnr","active-task-30d","active-task-vaso","active-task-vent","active-task-dial");
+        if (activeErrorTasks.has(b.dataset.etask)) b.classList.add(activeTaskMap[b.dataset.etask] || "active-task-dnr");
+      });
+      document.querySelectorAll("#errorSectionBtnGroup .xai-btn").forEach(function(b) {
+        if (b.dataset.section !== "llm") {
+          var cls = errSectionClassMap[b.dataset.section];
+          if (activeErrorSections.has(b.dataset.section)) { if(cls) b.classList.add(cls); }
+          else { b.classList.remove(cls||""); }
+        } else {
+          b.style.borderColor = activeErrorSections.has("llm") ? "#a78bfa" : "#3a3d55";
+          b.style.color       = activeErrorSections.has("llm") ? "#a78bfa" : "#8888aa";
+          b.style.background  = activeErrorSections.has("llm") ? "#1a1535" : "#0f1117";
+        }
+      });
+    }
+
+    document.querySelectorAll("#errorTaskBtnGroup .xai-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var task = btn.dataset.etask;
+        if (activeErrorTasks.has(task)) {
+          activeErrorTasks.delete(task);
+          btn.classList.remove(activeTaskMap[task]);
+        } else {
+          activeErrorTasks.add(task);
+          btn.classList.add(activeTaskMap[task]);
+        }
+        renderErrorGrid();
+      });
+    });
+
+    document.querySelectorAll("#errorSectionBtnGroup .xai-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var sec = btn.dataset.section;
+        if (activeErrorSections.has(sec)) {
+          activeErrorSections.delete(sec);
+          if (sec !== "llm") btn.classList.remove(errSectionClassMap[sec]||"");
+          else { btn.style.borderColor="#3a3d55"; btn.style.color="#8888aa"; btn.style.background="#0f1117"; }
+        } else {
+          activeErrorSections.add(sec);
+          if (sec !== "llm") { if(errSectionClassMap[sec]) btn.classList.add(errSectionClassMap[sec]); }
+          else { btn.style.borderColor="#a78bfa"; btn.style.color="#a78bfa"; btn.style.background="#1a1535"; }
+        }
+        renderErrorSections();
+      });
+    });
+
+    function renderErrorGrid() {
+      var grid = document.getElementById("errorResultsGrid");
+      Array.from(grid.querySelectorAll(".error-task-card")).forEach(function(card) {
+        if (!activeErrorTasks.has(card.dataset.etask)) card.remove();
+      });
+      activeErrorTasks.forEach(function(task) {
+        if (!grid.querySelector('[data-etask="' + task + '"]')) {
+          grid.appendChild(createErrorTaskCard(task));
+          if (errorCache[task]) populateErrorCard(task, errorCache[task]);
+          else if (!errorLoadingTasks.has(task)) fetchErrorAnalysis(task);
+        }
+      });
+      renderErrorSections();
+    }
+
+    function renderErrorSections() {
+      document.querySelectorAll(".err-section").forEach(function(sec) {
+        sec.style.display = activeErrorSections.has(sec.dataset.sec) ? "" : "none";
+      });
+    }
+
+    function createErrorTaskCard(task) {
+      var tc = activeTaskMap[task] === "active-task-dnr" ? "#e05c5c"
+             : activeTaskMap[task] === "active-task-30d" ? "#f6ad55" : "#5b8cdb";
+      var tlabel = taskLabel(task);
+      var card = document.createElement("div");
+      card.className = "card error-task-card";
+      card.dataset.etask = task;
+      card.style.cssText = "flex:1;min-width:420px;";
+      card.innerHTML =
+        '<div style="color:' + tc + ';font-weight:700;font-size:1rem;margin-bottom:14px;' +
+        'border-bottom:1px solid ' + tc + '33;padding-bottom:8px;">' + tlabel + '</div>' +
+
+        '<div class="err-section" data-sec="metrics" style="margin-bottom:14px;">' +
+          '<div class="section-title">Model Metrics</div>' +
+          '<div id="err_metrics_' + task + '" style="overflow-x:auto;">— loading —</div>' +
+        '</div>' +
+
+        '<div class="err-section" data-sec="errortree" style="margin-bottom:14px;">' +
+          '<div class="section-title">Error-Analysis Decision Tree</div>' +
+          '<div style="text-align:center;margin-top:8px;">' +
+            '<img id="err_tree_' + task + '" style="max-width:100%;border-radius:8px;">' +
+          '</div>' +
+          '<div id="err_treeRules_' + task + '" style="margin-top:10px;overflow-x:auto;">— loading —</div>' +
+        '</div>' +
+
+        '<div class="err-section" data-sec="pdp" style="margin-bottom:14px;">' +
+          '<div class="section-title">PDP — Partial Dependence (Decision-Tree Key Features)</div>' +
+          '<div style="text-align:center;margin-top:8px;">' +
+            '<img id="err_pdp_' + task + '" style="max-width:100%;border-radius:8px;">' +
+          '</div>' +
+          '<div id="err_pdpTrend_' + task + '" style="margin-top:10px;overflow-x:auto;">— loading —</div>' +
+        '</div>' +
+
+        '<div class="err-section" data-sec="shap" style="margin-bottom:14px;">' +
+          '<div class="section-title">SHAP Scatter Plot (Global)</div>' +
+          '<div style="text-align:center;margin-top:8px;">' +
+            '<img id="err_shap_' + task + '" style="max-width:100%;border-radius:8px;">' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="err-section" data-sec="llm">' +
+          '<div class="section-title">Error-Pattern Narrative Analysis</div>' +
+          '<div id="err_llm_' + task + '" style="line-height:1.7;white-space:pre-wrap;color:#c8d0e8;font-size:0.92rem;margin-top:8px;">— loading —</div>' +
+        '</div>';
+
+      return card;
+    }
+
+    function fetchErrorAnalysis(task) {
+      errorLoadingTasks.add(task);
+      google.script.run
+        .withSuccessHandler(function(data) {
+          errorLoadingTasks.delete(task);
+          errorCache[task] = data;
+          populateErrorCard(task, data);
+          updateResearcherContext();
+        })
+        .withFailureHandler(function(err) {
+          errorLoadingTasks.delete(task);
+          var el = document.getElementById("err_metrics_" + task);
+          if (el) el.textContent = "Error: " + (err.message || String(err));
+        })
+        .runErrorAnalysis(task);
+    }
+
+    function populateErrorCard(task, data) {
+      var metricsEl = document.getElementById("err_metrics_" + task);
+      if (metricsEl) metricsEl.innerHTML = _buildMetricsTable(data.metrics);
+      _setImg("err_tree_" + task, data.errorTreeImage);
+      _setImg("err_pdp_"  + task, data.pdpImage);
+      _setImg("err_shap_" + task, data.shapImage);
+      var treeEl = document.getElementById("err_treeRules_" + task);
+      if (treeEl) treeEl.innerHTML = _buildTreeRulesTable(data.errorTreeRules);
+      var pdpEl = document.getElementById("err_pdpTrend_" + task);
+      if (pdpEl) pdpEl.innerHTML = _buildPdpTrendTable(data.pdpCurves);
+      var llmEl = document.getElementById("err_llm_" + task);
+      if (llmEl) llmEl.textContent = data.llmAnalysis || "(no analysis)";
+      renderErrorSections();
+    }
+
+    function _setImg(id, url) {
+      var el = document.getElementById(id);
+      if (el && url) el.src = url;
+    }
+
+    function _buildMetricsTable(metrics) {
+      if (!metrics || !metrics.after) return "(no data)";
+      var cols = ["auroc","acc","f1","pre","recall","specificity","brier_score","loss"];
+      var heads = ["AUROC","ACC","F1","Pre","Recall","Spec","Brier","Loss"];
+      var rows = Object.keys(metrics).map(function(k) {
+        var m = metrics[k];
+        var label = k === "after" ? "Overall" : k;
+        return "<tr style='border-bottom:1px solid #2a2d3e;'>" +
+          "<td style='padding:5px 8px;color:#a78bfa;font-weight:600;'>" + label + "</td>" +
+          cols.map(function(c) {
+            var v = (m && m[c] != null) ? Number(m[c]).toFixed(3) : "—";
+            return "<td style='text-align:center;padding:5px 8px;'>" + v + "</td>";
+          }).join("") + "</tr>";
+      }).join("");
+      return "<table style='border-collapse:collapse;font-size:0.8rem;'>" +
+        "<thead><tr style='color:#8888aa;border-bottom:1px solid #2a2d3e;'>" +
+        "<th style='text-align:left;padding:5px 8px;'></th>" +
+        heads.map(function(h){ return "<th style='padding:5px 8px;'>" + h + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + rows + "</tbody></table>";
+    }
+
+    function _buildTreeRulesTable(rules) {
+      if (!rules || !rules.length) return "(no decision-tree analysis data yet — please run xai_error.py)";
+      return "<table style='width:100%;border-collapse:collapse;font-size:0.8rem;'>" +
+        "<thead><tr style='color:#8888aa;border-bottom:1px solid #2a2d3e;'>" +
+        "<th style='text-align:left;padding:4px 6px;'>Subgroup Condition</th>" +
+        "<th style='padding:4px 6px;'>Error Rate</th>" +
+        "<th style='padding:4px 6px;'>Errors/Total</th></tr></thead><tbody>" +
+        rules.map(function(r) {
+          var pct = (r.errorRate * 100).toFixed(1) + "%";
+          var rc  = r.errorRate >= 0.5 ? "#e05c5c" : r.errorRate >= 0.3 ? "#f6ad55" : "#68d391";
+          return "<tr style='border-bottom:1px solid #1e1e2e;'>" +
+            "<td style='padding:4px 6px;'>" + r.path + "</td>" +
+            "<td style='text-align:center;color:" + rc + ";padding:4px 6px;'>" + pct + "</td>" +
+            "<td style='text-align:center;padding:4px 6px;'>" + r.errorCount + "/" + r.total + "</td></tr>";
+        }).join("") + "</tbody></table>";
+    }
+
+    function _buildPdpTrendTable(curves) {
+      if (!curves || !curves.length) return "(no PDP data yet — please run xai_error.py)";
+      return "<table style='width:100%;border-collapse:collapse;font-size:0.8rem;'>" +
+        "<thead><tr style='color:#8888aa;border-bottom:1px solid #2a2d3e;'>" +
+        "<th style='text-align:left;padding:4px 6px;'>Feature</th>" +
+        "<th style='padding:4px 6px;'>Trend</th>" +
+        "<th style='padding:4px 6px;'>Probability Change</th></tr></thead><tbody>" +
+        curves.map(function(c) {
+          var pred = c.meanPred || [];
+          if (pred.length < 2) return "";
+          var first = pred[0], last = pred[pred.length - 1];
+          var delta = last - first;
+          var trend = Math.abs(delta) < 0.02 ? "No clear change" : delta > 0 ? "Rising ↑" : "Falling ↓";
+          var tc = Math.abs(delta) < 0.02 ? "#8888aa" : delta > 0 ? "#e05c5c" : "#5b8cdb";
+          return "<tr style='border-bottom:1px solid #1e1e2e;'>" +
+            "<td style='padding:4px 6px;'>" + c.feature + "</td>" +
+            "<td style='text-align:center;color:" + tc + ";padding:4px 6px;'>" + trend + "</td>" +
+            "<td style='text-align:center;padding:4px 6px;'>" +
+              (first * 100).toFixed(1) + "% → " + (last * 100).toFixed(1) + "%</td></tr>";
+        }).join("") + "</tbody></table>";
+    }
+
+    function updateResearcherContext() {
+      var ctx = "";
+      activeErrorTasks.forEach(function(task) {
+        var d = errorCache[task]; if (!d) return;
+        var m = (d.metrics && d.metrics.after) || {};
+        var c = d.counts || {};
+        ctx += "[" + (d.taskLabel || task) + "]\n";
+        ctx += "AUROC=" + (m.auroc||"—") + " F1=" + (m.f1||"—") +
+               " Recall=" + (m.recall||"—") + " Spec=" + (m.specificity||"—") + " Loss=" + (m.loss||"—") + "\n";
+        ctx += "TP=" + (c.TP||0) + " FP=" + (c.FP||0) + " FN=" + (c.FN||0) + " TN=" + (c.TN||0) + "\n";
+        var topRules = (d.errorTreeRules||[]).slice(0,3).map(function(r){
+          return r.path + "(error rate " + (r.errorRate*100).toFixed(1) + "%)";
+        }).join(", ");
+        ctx += "High-error-rate subgroups: " + topRules + "\n";
+        var pdpTrend = (d.pdpCurves||[]).map(function(cv){
+          var pred = cv.meanPred || [];
+          if (pred.length < 2) return cv.feature + "(insufficient data)";
+          var delta = pred[pred.length-1] - pred[0];
+          var trend = Math.abs(delta) < 0.02 ? "no clear change" : delta > 0 ? "rising" : "falling";
+          return cv.feature + "(" + trend + ")";
+        }).join(", ");
+        ctx += "PDP trend: " + pdpTrend + "\n";
+        ctx += "LLM: " + (d.llmAnalysis||"") + "\n\n";
+      });
+      errorAnalysisContext = ctx;
+    }
+
+    // ── Multi-task summary ──────────────────────────────────
+    // Look up colours by id (not by array position): the staged disclosure gate makes the tasks array
+    // return different numbers / combinations of tasks per patient, so positions are not reliable
+    var TASK_META = {
+      DNR:          { color: "#e05c5c" },
+      dod_30day:    { color: "#f6ad55" },
+      Vasopressor:  { color: "#5b8cdb" },
+      InvasiveVent: { color: "#68d391" },
+      dialysis:     { color: "#b794f4" }
+    };
+
+    function runMultiTask() {
+      var role      = "family";
+      var personalValues = document.getElementById("personalValues") ? document.getElementById("personalValues").value : "";
+      var education = document.getElementById("education") ? document.getElementById("education").value : "0";
+
+      document.getElementById("familyMultiSummary").textContent = "— loading —";
+      document.getElementById("familyTaskGrid").innerHTML = "";
+
+      if (!currentPatientId) {
+        document.getElementById("familyMultiSummary").textContent =
+          "Please enter a Patient ID first — the family page generates explanations from individual-case LIME data.";
+        xaiContextFam = "The family page needs a Patient ID to read individual-case LIME data.";
+        return;
+      }
+
+      google.script.run
+        .withSuccessHandler(function(data) {
+          var grid = document.getElementById("familyTaskGrid");
+          (data.tasks || []).forEach(function(t) {
+            var meta  = TASK_META[t.id] || { color: "#888" };
+            var card  = document.createElement("div");
+            card.style.cssText =
+              "flex:1;min-width:200px;background:#1c1f2e;border-radius:10px;" +
+              "padding:14px;border:1.5px solid " + meta.color + "33;";
+            var img = t.image
+              ? "<img src='" + t.image + "' style='width:100%;border-radius:6px;margin-top:8px;'>"
+              : "";
+            card.innerHTML =
+              "<div style='font-size:0.78rem;color:" + meta.color + ";font-weight:700;margin-bottom:6px;'>" +
+              t.label + "</div>" +
+              predictionBadgeHtmlFamily(t.prediction, t.probability, meta.color) +
+              "<div style='font-size:0.8rem;color:#e0c8f0;white-space:pre-wrap;'>" +
+              (t.features || "(no data)") + "</div>" + img;
+            grid.appendChild(card);
+          });
+          // The family only ever sees the physician-approved/edited final summary text, not a freshly
+          // regenerated, never-reviewed draft.
+          var shownSummary = data.approvedSummary || "This explanation is still pending review by the care team — please check with them directly.";
+          document.getElementById("familyMultiSummary").textContent = shownSummary;
+
+          var multiCtx = "[Current view: five-task combined analysis (LIME)]\n";
+          (data.tasks || []).forEach(function(t) {
+            multiCtx += "\n[" + t.label + "]\n" +
+              "Model prediction: " + predictionLabel(t.prediction) + " (" + riskBandLabel(t.probability) + ")\n" +
+              (t.features || "(no data)");
+          });
+          multiCtx += "\n\n[Combined Narrative]\n" + shownSummary;
+
+          // Lets chat answer "why can't I see the 30-day mortality / DNR explanation" without revealing
+          // risk values — only the visibility status.
+          var gates = data.gates;
+          if (gates) {
+            var visibilityLines = [];
+            if (!gates.familyMortalityVisible) visibilityLines.push("The 30-day mortality explanation has not yet been made visible by the care team");
+            if (!gates.familyDnrVisible)       visibilityLines.push("The DNR communication support explanation has not yet been made visible by the care team");
+            if (visibilityLines.length) {
+              multiCtx += "\n\n[Visibility Status]\n" + visibilityLines.join("; ") +
+                ". Whether this is made visible is decided by the care team based on the situation, and is unrelated to the patient's current risk level — if the family would like to know more, they can ask the care team directly.";
+            }
+          }
+          xaiContextFam = multiCtx;
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById("familyMultiSummary").textContent =
+            "Error: " + (err.message || String(err));
+        })
+        .runMultiTaskSummary(role, personalValues, education, currentPatientId, "LIME", false);
+    }
+
+    // ── Doctor Grid Functions ────────────────────────────────
+    function renderDoctorGrid() {
+      var grid = document.getElementById("resultsGrid");
+      // remove cards that are no longer active
+      Array.from(grid.querySelectorAll(".result-combo-card")).forEach(function(card) {
+        var key  = card.dataset.combo;
+        var sep  = key.indexOf("_");
+        var meth = key.substring(0, sep);
+        var tsk  = key.substring(sep + 1);
+        if (!activeXAI.has(meth) || !activeTasks.has(tsk)) card.remove();
+      });
+      // add the active cards
+      activeXAI.forEach(function(method) {
+        activeTasks.forEach(function(task) {
+          var key = method + "_" + task;
+          if (!grid.querySelector('[data-combo="' + key + '"]')) {
+            grid.appendChild(createComboCard(method, task));
+            if (resultCache[key]) {
+              populateComboCard(key, resultCache[key]);
+            } else if (!loadingCombos.has(key)) {
+              fetchCombo(method, task);
+            }
+          }
+        });
+      });
+      updateDoctorChatContext();
+    }
+
+    function createComboCard(method, task) {
+      var k    = method + "_" + task;
+      var card = document.createElement("div");
+      card.className     = "card result-combo-card";
+      card.dataset.combo = k;
+      card.style.flex    = "1";
+      card.style.minWidth = "320px";
+      var tcMap = { DNR: "#e05c5c", dod_30day: "#f6ad55", Vasopressor: "#5b8cdb", InvasiveVent: "#68d391", dialysis: "#b794f4" };
+      var tc = tcMap[task] || "#7eb8f7";
+      card.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">' +
+          '<span class="xai-badge ' + method + '">' + method + '</span>' +
+          '<span style="color:' + tc + ';font-size:0.82rem;font-weight:600;">' + taskLabel(task) + '</span>' +
+        '</div>' +
+        '<div id="card_pred_' + k + '"></div>' +
+        '<div id="card_img_' + k + '" style="display:none;margin-bottom:12px;text-align:center;">' +
+          '<img id="card_imgel_' + k + '" style="max-width:100%;border-radius:8px;">' +
+          '<div style="font-size:0.72rem;color:#666;margin-top:4px;">' + method + ' Feature Importance</div>' +
+        '</div>' +
+        '<div class="section-title" style="margin-top:4px;">Top Features</div>' +
+        '<div id="card_feat_' + k + '" class="result-box features" style="margin-bottom:12px;">— loading —</div>' +
+        '<div id="card_limeUnc_' + k + '" style="display:none;font-size:0.76rem;color:#d69e2e;margin-bottom:10px;"></div>' +
+        '<div id="card_datasuff_' + k + '" style="display:none;font-size:0.76rem;color:#d69e2e;margin-bottom:10px;"></div>' +
+        '<div class="section-title">👨‍⚕️ Explanation</div>' +
+        '<div id="card_flag_' + k + '" style="display:none;font-size:0.74rem;color:#e05c5c;background:#2e1a1a;border:1px solid #e05c5c55;border-radius:6px;padding:4px 8px;margin-bottom:8px;"></div>' +
+        '<div id="card_doc_' + k + '" class="result-box doctor">— loading —</div>' +
+        '<div id="card_reviewStatus_' + k + '" style="font-size:0.72rem;color:#8888aa;margin-top:8px;"></div>' +
+        '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">' +
+          '<button class="btn-send" style="background:#38a169;padding:5px 10px;font-size:0.76rem;" ' +
+            'onclick="reviewCard(\'' + k + '\',\'' + method + '\',\'' + task + '\',\'approve\')">✓ Approve</button>' +
+          '<button class="btn-send" style="background:#e05c5c;padding:5px 10px;font-size:0.76rem;" ' +
+            'onclick="reviewCard(\'' + k + '\',\'' + method + '\',\'' + task + '\',\'reject\')">✗ Reject</button>' +
+          '<button class="btn-send" style="background:#3a7bd5;padding:5px 10px;font-size:0.76rem;" ' +
+            'onclick="startEditCard(\'' + k + '\')">✎ Edit</button>' +
+          '<button class="btn-back" style="margin-bottom:0;padding:5px 10px;font-size:0.76rem;" ' +
+            'onclick="resetReviewCard(\'' + k + '\',\'' + method + '\',\'' + task + '\')">🗑 Reset</button>' +
+        '</div>' +
+        '<div id="card_editBox_' + k + '" style="display:none;margin-top:8px;">' +
+          '<textarea id="card_editText_' + k + '" style="width:100%;min-height:80px;background:#0f1117;' +
+            'color:#e0e0e0;border:1px solid #3a3d55;border-radius:8px;padding:8px;font-size:0.85rem;"></textarea>' +
+          '<div style="display:flex;gap:6px;margin-top:6px;">' +
+            '<button class="btn-send" onclick="saveEditCard(\'' + k + '\',\'' + method + '\',\'' + task + '\')">Save Edit</button>' +
+            '<button class="btn-back" style="margin-bottom:0;" onclick="cancelEditCard(\'' + k + '\')">Cancel</button>' +
+          '</div>' +
+        '</div>';
+      return card;
+    }
+
+    function fetchCombo(method, task) {
+      var key        = method + "_" + task;
+      loadingCombos.add(key);
+      var doctorRole = document.getElementById("doctorRole") ? document.getElementById("doctorRole").value : "doctor";
+      var effPid     = (method === "SHAP") ? "" : currentPatientId;
+      if (method === "LIME" && !effPid) {
+        loadingCombos.delete(key);
+        resultCache[key] = {
+          topFeatures: "Please enter a Patient ID first — LIME uses individual-case data and has no global display.",
+          allTopFeatures: "",
+          doctor: "LIME requires a Patient ID to show an individual-case explanation. SHAP can be shown without an ID and always displays global data.",
+          prediction: null,
+          probability: null,
+          xaiImage: null
+        };
+        populateComboCard(key, resultCache[key]);
+        updateDoctorChatContext();
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(function(data) {
+          loadingCombos.delete(key);
+          resultCache[key] = data;
+          populateComboCard(key, data);
+          updateDoctorChatContext();
+        })
+        .withFailureHandler(function(err) {
+          loadingCombos.delete(key);
+          var el = document.getElementById("card_feat_" + key);
+          if (el) el.textContent = "Error: " + (err.message || String(err));
+        })
+        .runExplanation("", "0", doctorRole, method, effPid, task);
+    }
+
+    function populateComboCard(key, data) {
+      var featEl    = document.getElementById("card_feat_"    + key);
+      var docEl     = document.getElementById("card_doc_"     + key);
+      var predEl    = document.getElementById("card_pred_"    + key);
+      var imgWrap   = document.getElementById("card_img_"     + key);
+      var imgEl     = document.getElementById("card_imgel_"   + key);
+      var limeUncEl = document.getElementById("card_limeUnc_" + key);
+      var flagEl    = document.getElementById("card_flag_"    + key);
+      var dataSuffEl = document.getElementById("card_datasuff_" + key);
+      if (!featEl) return;
+      if (predEl) predEl.innerHTML = predictionBadgeHtml(data.prediction, data.probability, "#b8c0d8");
+      featEl.textContent = data.topFeatures || "(no data)";
+      if (docEl) {
+        var rv = data.doctorReview;
+        docEl.textContent = (rv && rv.status === "edited" && rv.editedText) ? rv.editedText : (data.doctor || "(no response)");
+      }
+      if (data.xaiImage && imgWrap && imgEl) {
+        imgEl.src = data.xaiImage;
+        imgWrap.style.display = "block";
+      }
+      if (limeUncEl) {
+        var lu = data.limeUncertainty;
+        if (lu && lu.certaintyLevel && lu.certaintyLevel !== "unknown") {
+          var luLabel = lu.certaintyLevel === "high" ? "High" : lu.certaintyLevel === "medium" ? "Medium" : "Low";
+          limeUncEl.textContent = "⚠️ LIME explanation certainty: " + luLabel + ". " + (lu.note || "");
+          limeUncEl.style.display = "block";
+        } else {
+          limeUncEl.style.display = "none";
+        }
+      }
+      if (dataSuffEl) {
+        var ds = data.dataSufficiency;
+        if (ds && ds.level === "insufficient") {
+          dataSuffEl.textContent = "🚫 Data insufficient — the system declined to generate a full narrative: " + ds.reason;
+          dataSuffEl.style.display = "block";
+        } else if (ds && ds.level === "partial") {
+          dataSuffEl.textContent = "⚠️ Limited data (" + ds.reason + ") — the explanation below uses a conservative tone and is for reference only";
+          dataSuffEl.style.display = "block";
+        } else {
+          dataSuffEl.style.display = "none";
+        }
+      }
+      if (flagEl) {
+        var hf = data.hallucinationFlag && data.hallucinationFlag.doctor;
+        if (hf && hf.flagged) {
+          var reason = hf.mismatchType === "overconfident"
+            ? "Tone is overly assertive (" + hf.matchedWords.join(", ") + "), but the model's probability is not clear-cut — manual confirmation recommended"
+            : "Tone may be overly vague and inconsistent with the model's probability — manual confirmation recommended";
+          flagEl.textContent = "⚠️ Pending review: " + reason;
+          flagEl.style.display = "block";
+        } else {
+          flagEl.style.display = "none";
+        }
+      }
+      renderReviewUI(key, data.doctorReview);
+    }
+
+    // ── HITL: doctor Approve / Reject / Edit ──────────────────────
+    function reviewStatusLabel(status) {
+      if (status === "approved") return "✅ Approved";
+      if (status === "rejected") return "❌ Rejected";
+      if (status === "edited")   return "✎ Edited (physician-modified version)";
+      return "⏳ Not yet reviewed";
+    }
+
+    function renderReviewUI(key, review) {
+      var statusEl = document.getElementById("card_reviewStatus_" + key);
+      if (!statusEl) return;
+      statusEl.textContent = "Review status: " + reviewStatusLabel(review ? review.status : null) +
+        (review && review.status === "rejected" && review.rejectReason ? " (reason: " + review.rejectReason + ")" : "");
+    }
+
+    function reviewCard(key, method, task, action) {
+      if (!currentPatientId) { alert("A Patient ID is required to review (the review result must be tied to a specific patient)."); return; }
+      var docEl = document.getElementById("card_doc_" + key);
+      var currentText = (docEl ? docEl.textContent : "") || "";
+      var rejectReason = "";
+      if (action === "reject") {
+        rejectReason = prompt("Reason for rejecting (optional):") || "";
+      }
+      var status = action === "approve" ? "approved" : "rejected";
+      google.script.run
+        .withSuccessHandler(function(res) { renderReviewUI(key, res.record); })
+        .withFailureHandler(function(err) { alert("Review failed: " + (err.message || String(err))); })
+        .saveDoctorReview(currentPatientId, task, method, status, currentText, "", rejectReason);
+    }
+
+    function startEditCard(key) {
+      var docEl = document.getElementById("card_doc_" + key);
+      var box   = document.getElementById("card_editBox_" + key);
+      var ta    = document.getElementById("card_editText_" + key);
+      if (!docEl || !box || !ta) return;
+      ta.value = docEl.textContent || "";
+      box.style.display = "block";
+    }
+
+    function cancelEditCard(key) {
+      var box = document.getElementById("card_editBox_" + key);
+      if (box) box.style.display = "none";
+    }
+
+    function saveEditCard(key, method, task) {
+      if (!currentPatientId) { alert("A Patient ID is required to review."); return; }
+      var docEl = document.getElementById("card_doc_" + key);
+      var ta    = document.getElementById("card_editText_" + key);
+      if (!ta) return;
+      var editedText   = ta.value;
+      var originalText = (docEl ? docEl.textContent : "") || "";
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (docEl) docEl.textContent = editedText;
+          var box = document.getElementById("card_editBox_" + key);
+          if (box) box.style.display = "none";
+          renderReviewUI(key, res.record);
+        })
+        .withFailureHandler(function(err) { alert("Save failed: " + (err.message || String(err))); })
+        .saveDoctorReview(currentPatientId, task, method, "edited", originalText, editedText, "");
+    }
+
+    // Clears a stale review record for this card (e.g. left over from before a wording/model change)
+    // so it reverts to "not yet reviewed" — lets the physician decide this themselves without engineering help.
+    function resetReviewCard(key, method, task) {
+      if (!currentPatientId) { alert("A Patient ID is required to reset a review."); return; }
+      if (!confirm("Clear the saved review status for this card? This only resets the review record — it does not affect the current explanation shown above.")) return;
+      google.script.run
+        .withSuccessHandler(function() { renderReviewUI(key, null); })
+        .withFailureHandler(function(err) { alert("Reset failed: " + (err.message || String(err))); })
+        .resetDoctorReview(currentPatientId, task, method);
+    }
+
+    // Batch-approve the 3 objective/non-sensitive tasks' LIME explanations in one click
+    // (Front-Line Deployment Engineering — reduces click fatigue for lower-stakes tasks;
+    // dod_30day and DNR deliberately have no batch equivalent, they stay individually reviewed).
+    var OBJECTIVE_BATCH_TASKS = ["Vasopressor", "InvasiveVent", "dialysis"];
+
+    function batchApproveObjective() {
+      if (!currentPatientId) { alert("A Patient ID is required to batch-approve."); return; }
+      var doctorRole = document.getElementById("doctorRole") ? document.getElementById("doctorRole").value : "doctor";
+      var names = OBJECTIVE_BATCH_TASKS.map(taskLabel).join(" / ");
+      if (!confirm("Regenerate and approve the LIME explanation for " + names + " for this patient? " +
+                   "This makes them visible to the family without reviewing each one individually.")) return;
+      var btn = event && event.target;
+      if (btn) { btn.disabled = true; btn.textContent = "Approving..."; }
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (btn) { btn.disabled = false; btn.textContent = "📦 Batch Approve Objective Tasks (Shock / Ventilation / Dialysis)"; }
+          var lines = res.results.map(function(r) {
+            if (r.status === "approved") return "✅ " + taskLabel(r.task) + " — approved";
+            return "❌ " + taskLabel(r.task) + " — " + (r.message || "failed");
+          });
+          var box = document.getElementById("batchApproveResult");
+          box.style.display = "block";
+          box.textContent = lines.join("\n");
+          // Sync any already-loaded cards for these tasks so their displayed text + review status match
+          res.results.forEach(function(r) {
+            if (r.status !== "approved") return;
+            var key = "LIME_" + r.task;
+            var docEl = document.getElementById("card_doc_" + key);
+            if (docEl) docEl.textContent = r.text;
+            if (resultCache[key]) {
+              resultCache[key].doctor = r.text;
+              resultCache[key].doctorReview = { status: "approved", originalText: r.text, editedText: "" };
+            }
+            renderReviewUI(key, { status: "approved" });
+          });
+        })
+        .withFailureHandler(function(err) {
+          if (btn) { btn.disabled = false; btn.textContent = "📦 Batch Approve Objective Tasks (Shock / Ventilation / Dialysis)"; }
+          alert("Batch approve failed: " + (err.message || String(err)));
+        })
+        .batchApproveObjectiveTasks(currentPatientId, "", "0", doctorRole);
+    }
+
+    // ── HITL: review of the family "integrated summary" text (a separate layer from the per-task card review above) ──
+    var familySummaryDraft = "";
+
+    function resetFamilySummaryReviewUI() {
+      familySummaryDraft = "";
+      var card = document.getElementById("familySummaryReviewCard");
+      if (card) card.style.display = currentPatientId ? "block" : "none";
+      var box = document.getElementById("familySummaryDraftBox");
+      if (box) box.style.display = "none";
+      var editBox = document.getElementById("familySummaryEditBox");
+      if (editBox) editBox.style.display = "none";
+    }
+
+    function loadExistingFamilySummaryReview(review) {
+      if (!review) return;
+      var box = document.getElementById("familySummaryDraftBox");
+      if (box) box.style.display = "block";
+      familySummaryDraft = (review.status === "edited" && review.editedText) ? review.editedText : review.originalText;
+      var textEl = document.getElementById("familySummaryDraftText");
+      if (textEl) textEl.textContent = familySummaryDraft;
+      renderFamilySummaryReviewUI(review);
+    }
+
+    function renderFamilySummaryReviewUI(review) {
+      var statusEl = document.getElementById("familySummaryReviewStatus");
+      if (!statusEl) return;
+      statusEl.textContent = "Review status: " + reviewStatusLabel(review ? review.status : null) +
+        (review && review.status === "rejected" && review.rejectReason ? " (reason: " + review.rejectReason + ")" : "");
+    }
+
+    function generateFamilySummaryDraft() {
+      if (!currentPatientId) { alert("A Patient ID is required to generate a family summary."); return; }
+      // The physician side does not have the personal-values/explanation-detail settings collected on
+      // the family's Screen 2, so a neutral version is generated for review.
+      // (Known design tradeoff: the approved final text uses a neutral tone and does not change based
+      // on what the family later selects.)
+      google.script.run
+        .withSuccessHandler(function(data) {
+          familySummaryDraft = data.summary || "";
+          document.getElementById("familySummaryDraftBox").style.display = "block";
+          document.getElementById("familySummaryDraftText").textContent = familySummaryDraft;
+          var biasEl = document.getElementById("familyBiasFlag");
+          if (biasEl) {
+            if (data.biasFlag && data.biasFlag.flagged) {
+              biasEl.textContent = "⚠️ pending review: possible biased framing (" +
+                data.biasFlag.matchedCategoryWords.join(", ") + ")";
+              biasEl.style.display = "block";
+            } else {
+              biasEl.style.display = "none";
+            }
+          }
+          renderFamilySummaryReviewUI(data.summaryReview);
+        })
+        .withFailureHandler(function(err) { alert("Generation failed: " + (err.message || String(err))); })
+        .runMultiTaskSummary("family", "", "0", currentPatientId, "LIME", true);
+    }
+
+    function reviewFamilySummary(action) {
+      if (!currentPatientId) return;
+      var rejectReason = "";
+      if (action === "reject") rejectReason = prompt("Reason for rejecting (optional):") || "";
+      var status = action === "approve" ? "approved" : "rejected";
+      google.script.run
+        .withSuccessHandler(function(res) { renderFamilySummaryReviewUI(res.record); })
+        .withFailureHandler(function(err) { alert("Review failed: " + (err.message || String(err))); })
+        .saveFamilySummaryReview(currentPatientId, status, familySummaryDraft, "", rejectReason);
+    }
+
+    function startEditFamilySummary() {
+      var box = document.getElementById("familySummaryEditBox");
+      var ta  = document.getElementById("familySummaryEditText");
+      if (!box || !ta) return;
+      ta.value = familySummaryDraft;
+      box.style.display = "block";
+    }
+
+    function saveEditFamilySummary() {
+      if (!currentPatientId) return;
+      var ta = document.getElementById("familySummaryEditText");
+      if (!ta) return;
+      var editedText = ta.value;
+      google.script.run
+        .withSuccessHandler(function(res) {
+          document.getElementById("familySummaryDraftText").textContent = editedText;
+          familySummaryDraft = editedText;
+          document.getElementById("familySummaryEditBox").style.display = "none";
+          renderFamilySummaryReviewUI(res.record);
+        })
+        .withFailureHandler(function(err) { alert("Save failed: " + (err.message || String(err))); })
+        .saveFamilySummaryReview(currentPatientId, "edited", familySummaryDraft, editedText, "");
+    }
+
+    // Clears a stale approved/rejected family-summary review (e.g. approved before a wording/model
+    // change made the saved text out of date) so the family view reverts to "pending review" instead
+    // of continuing to show the old frozen text — lets the physician decide this themselves.
+    function clearFamilySummaryReview() {
+      if (!currentPatientId) return;
+      if (!confirm("Clear the saved family-summary review? The family view will revert to \"pending review\" until a new draft is generated and approved again. This does not delete any patient data, only this review record.")) return;
+      google.script.run
+        .withSuccessHandler(function() {
+          familySummaryDraft = "";
+          document.getElementById("familySummaryDraftBox").style.display = "none";
+          renderFamilySummaryReviewUI(null);
+        })
+        .withFailureHandler(function(err) { alert("Reset failed: " + (err.message || String(err))); })
+        .resetFamilySummaryReview(currentPatientId);
+    }
+
+    function updateDoctorChatContext() {
+      var ctx = "";
+      // attach the staged disclosure state and the cross-task consistency result, so that the chat can answer
+      // questions such as "why are 30-day mortality / DNR communication support not shown?"
+      var gateText = document.getElementById("gateStatusText");
+      if (gateText && gateText.textContent) {
+        ctx += "[Staged Safety Gate Status]\n" + gateText.textContent + "\n\n";
+      }
+      if (errorFlagContextText) {
+        ctx += errorFlagContextText + "\n\n";
+      }
+      activeXAI.forEach(function(method) {
+        activeTasks.forEach(function(task) {
+          var key = method + "_" + task;
+          if (resultCache[key]) {
+            var d = resultCache[key];
+            ctx += "[" + method + " × " + taskLabel(task) + "]\n";
+            ctx += "Model prediction: " + predictionLabel(d.prediction) + " (" + probabilityLabel(d.probability) + ")\n";
+            ctx += (d.allTopFeatures || d.topFeatures || "") + "\n";
+            ctx += "[Narrative]\n" + (d.doctor || "") + "\n\n";
+          }
+        });
+      });
+      xaiContextDoc = ctx;
+    }
+
+    function getFirstActiveImage() {
+      var result = "";
+      activeXAI.forEach(function(method) {
+        if (result) return;
+        activeTasks.forEach(function(task) {
+          if (result) return;
+          var el = document.getElementById("card_imgel_" + method + "_" + task);
+          if (el && el.src && el.src.length > 200) result = el.src;
+        });
+      });
+      return result;
+    }
+
+    // ── Researcher chatbot ───────────────────────────────────
+    function sendResearcherChat() {
+      var input  = document.getElementById("researcherInput");
+      var msg    = input.value.trim();
+      if (!msg) return;
+      input.value = "";
+
+      var sendBtn  = document.getElementById("researcherSendBtn");
+      var loading  = document.getElementById("researcherLoading");
+      var historyEl = document.getElementById("researcherChatHistory");
+
+      appendChatMsg("researcherChatHistory", "user", msg, "researcher");
+      researcherChatHistory.push({ role: "user", content: msg });
+      sendBtn.disabled = true;
+      loading.style.display = "block";
+
+      google.script.run
+        .withSuccessHandler(function(reply) {
+          loading.style.display = "none";
+          sendBtn.disabled = false;
+          appendChatMsg("researcherChatHistory", "assistant", reply, "researcher");
+          researcherChatHistory.push({ role: "assistant", content: reply });
+        })
+        .withFailureHandler(function(err) {
+          loading.style.display = "none";
+          sendBtn.disabled = false;
+          appendChatMsg("researcherChatHistory", "assistant",
+                        "Error: " + (err.message || String(err)), "researcher");
+        })
+        .agentChat(msg, researcherChatHistory, "researcher", "", "0",
+                   Array.from(activeErrorTasks)[0] || "DNR", selectedXAI, "", errorAnalysisContext, "");
+    }
+
+    function appendChatMsg(containerId, role, content, viewRole) {
+      var div = document.createElement("div");
+      div.className = "chat-msg " +
+        (role === "user"
+          ? "user"
+          : (viewRole === "family" ? "assistant-family" : "assistant-doctor"));
+      div.textContent = content;
+      var container = document.getElementById(containerId);
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>

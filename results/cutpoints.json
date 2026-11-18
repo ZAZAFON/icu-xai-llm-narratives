@@ -1,0 +1,44 @@
+{
+ "n_runs": 5000,
+ "cut_concentrated_middle": 0.9559,
+ "cut_middle_dispersed": 0.9755,
+ "group_n": {
+  "concentrated": 142,
+  "middle": 1782,
+  "dispersed": 3076
+ },
+ "by_task": {
+  "DNR": {
+   "concentrated": 0,
+   "middle": 0,
+   "dispersed": 1000
+  },
+  "dod_30day": {
+   "concentrated": 0,
+   "middle": 8,
+   "dispersed": 992
+  },
+  "Vasopressor": {
+   "concentrated": 1,
+   "middle": 940,
+   "dispersed": 59
+  },
+  "InvasiveVent": {
+   "concentrated": 141,
+   "middle": 833,
+   "dispersed": 26
+  },
+  "dialysis": {
+   "concentrated": 0,
+   "middle": 1,
+   "dispersed": 999
+  }
+ },
+ "prob_mean_by_task": {
+  "DNR": 0.3683,
+  "InvasiveVent": 0.4284,
+  "Vasopressor": 0.1593,
+  "dialysis": 0.124,
+  "dod_30day": 0.4386
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "checks": {
+  "1 every upload accepted by doPost": {
+   "pass": true,
+   "detail": "15 uploads"
+  },
+  "2 doctor prompt carries the uploaded features, directions and probability": {
+   "pass": true,
+   "detail": "['Prior dialysis', 'Age', 'Creatinine (day 1)']"
+  },
+  "3 family prompt has the features but no exact probability": {
+   "pass": true,
+   "detail": ""
+  },
+  "4 fewer than 5 features -> data-volume note in the prompt": {
+   "pass": true,
+   "detail": ""
+  },
+  "5 no features -> fixed refusal, no LLM call": {
+   "pass": true,
+   "detail": ""
+  },
+  "6 LIME concentration computed from the uploaded weights (one dominant feature vs many equal)": {
+   "pass": true,
+   "detail": "concentrated / dispersed"
+  },
+  "7 flags 1 and 2 fire from the uploaded probabilities": {
+   "pass": true,
+   "detail": "['acute-mortality-mismatch', 'organ-dnr-mismatch', 'shap-lime-conflict|DNR', 'shap-lime-conflict|InvasiveVent', 'shap-lime-conflict|Vasopressor', 'shap-lime-conflict|dialysis', 'shap-lime-conflict|dod_30day']"
+  },
+  "8 production flag 3 fires on every task (its global top-30 list holds MIMIC feature names) -> must be replaced": {
+   "pass": true,
+   "detail": "['shap-lime-conflict|DNR', 'shap-lime-conflict|InvasiveVent', 'shap-lime-conflict|Vasopressor', 'shap-lime-conflict|dialysis', 'shap-lime-conflict|dod_30day']"
+  },
+  "9 after replacing FLAG3_GLOBAL_SHAP_TOP30 with the new model's list, flag 3 follows the new model": {
+   "pass": true,
+   "detail": "[]"
+  },
+  "10 a patient with only one task uploaded does not break the flags": {
+   "pass": true,
+   "detail": "['shap-lime-conflict|dialysis']"
+  },
+  "11 unknown task name: narrative still built (label = raw task name); not part of gates / flags / family view": {
+   "pass": true,
+   "detail": ""
+  },
+  "12 family view: mortality hidden before the physician opens it and approves; shown after": {
+   "pass": true,
+   "detail": "before []; after ['InvasiveVent', 'Vasopressor', 'dialysis', 'dod_30day']"
+  },
+  "13 global SHAP of the new model shown on the doctor view": {
+   "pass": true,
+   "detail": ""
+  }
+ },
+ "n_pass": 13,
+ "n_checks": 13
+}

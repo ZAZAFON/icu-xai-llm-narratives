@@ -1,0 +1,6 @@
+# Whitelist: only the 3 files that make up the GAS web app are pushed.
+# (The previous **/*.js rule also matched experiment scripts and their node_modules.)
+**/**
+!appsscript.json
+!Code.gs
+!index.html
