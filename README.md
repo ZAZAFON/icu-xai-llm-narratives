@@ -54,6 +54,7 @@ What is included:
 
 ## Quick start (no MIMIC, no API key)
 ```
+git clone https://github.com/ZAZAFON/icu-xai-llm-narratives.git && cd icu-xai-llm-narratives
 pip install -r requirements.txt          # or: conda env create -f environment.yml (Windows export)
                                          # Python 3.12; also install Node.js v24
 cd experiments/synthetic_demo && python run_synthetic_demo.py            # whole pipeline on simulated data (~2 min on GPU)
