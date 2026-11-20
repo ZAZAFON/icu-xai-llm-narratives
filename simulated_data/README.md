@@ -5,10 +5,11 @@
 ## Files
 | File | Content | When to use |
 |---|---|---|
+| `simulated_patients_preview.csv` | **start here:** the first 5 patients of `simulated_patients.csv`, small enough for GitHub to show as a table | see what your own data must look like |
 | `simulated_patients.csv` | 600 fictitious ICU patients, 5–12 days each, one row per patient-day: `patient_id`, `day`, 20 features, 5 labels | run the whole pipeline from raw data (model → XAI → web app → scoring) |
 | `example_upload_LIME.json` | one patient's XAI upload for the 5 tasks (`setTopFeatures` through the web app's `doPost`) | you already have your own model and XAI results and only want the web app's narratives |
 
-Both files are written by `experiments/synthetic_demo/run_synthetic_demo.py` (fixed seed; identical on every run).
+The CSV and the JSON are written by `experiments/synthetic_demo/run_synthetic_demo.py` (fixed seed; identical on every run). The preview is cut from the CSV and is not read by any program.
 
 ## How to run
 ```
