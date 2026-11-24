@@ -38,10 +38,3 @@ python check_flags_cohort.py                 # checkErrorFlags of Code.gs on the
 | `out/<group>_scores.csv`, `_summary.json` | scores |
 | `out/main1000_ci.json`, `main1000_e2_8levels.json`, `flags_cohort_summary.json` | numbers read by the paper (aggregate copies in `results/`) |
 | `out/run_metadata_*.json` | environment, time, data sha256 and token counts of every run |
-
-## Word-limit analysis (additional, not in the paper)
-`run_wordlimit.py`: design and decision rule in the script header.
-- 200 units; family standard vs simple wording at 50 / 150 / 1,000-word limits:
-  - `--tag s1`: "at most N words"; the model wrote short texts at every limit.
-  - `--tag f1 --forced`: the model is asked to reach the length.
-- Output `out/wordlimit_{s1,f1}_*`; aggregate results in `results/wordlimit_*_summary.json`.
